@@ -63,6 +63,16 @@ public class DataPermissionContextDTO implements Serializable {
     private Set<RoleScope> roles = Collections.emptySet();
 
     /**
+     * 角色编码集合（供下游微服务 @SaCheckRole 零 RPC 校验）
+     */
+    private Set<String> roleCodes = Collections.emptySet();
+
+    /**
+     * 权限码集合（供下游微服务 @SaCheckPermission 零 RPC 校验）
+     */
+    private Set<String> permissions = Collections.emptySet();
+
+    /**
      * 角色数据范围项
      *
      * @author Jokerboozp

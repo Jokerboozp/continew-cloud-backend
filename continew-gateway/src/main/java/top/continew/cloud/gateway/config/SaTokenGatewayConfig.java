@@ -16,17 +16,26 @@
 
 package top.continew.cloud.gateway.config;
 
+import cn.dev33.satoken.context.SaHolder;
+import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.reactor.filter.SaReactorFilter;
+import cn.dev33.satoken.router.SaHttpMethod;
 import cn.dev33.satoken.router.SaRouter;
+import cn.dev33.satoken.stp.StpLogic;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.json.JSONUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import top.continew.cloud.common.core.model.CloudResult;
 
 /**
  * 网关 Sa-Token Reactor 统一鉴权配置
+ *
+ * <p>与 {@code continew-server} 保持一致的 {@code jwt-simple} 模式，放行 CORS {@code OPTIONS}
+ * 预检请求，并在鉴权失败时返回标准 HTTP 401 JSON 响应。</p>
  *
  * @author Jokerboozp
  * @since 1.0.0
@@ -36,6 +45,16 @@ import top.continew.cloud.common.core.model.CloudResult;
 public class SaTokenGatewayConfig {
 
     private final GatewaySecurityProperties securityProperties;
+
+    /**
+     * 对齐 continew-server 的 jwt-simple 模式
+     *
+     * @return StpLogicJwtForSimple 实例
+     */
+    @Bean
+    public StpLogic getStpLogicJwt() {
+        return new StpLogicJwtForSimple();
+    }
 
     /**
      * 注册响应式统一鉴权过滤器
@@ -48,8 +67,15 @@ public class SaTokenGatewayConfig {
         return new SaReactorFilter()
             .addInclude("/**")
             .addExclude(excludes)
-            .setAuth(obj -> SaRouter.match("/**", r -> StpUtil.checkLogin()))
-            .setError(
-                e -> JSONUtil.toJsonStr(CloudResult.fail("401", "未登录或登录态已失效：" + e.getMessage())));
+            .setAuth(obj -> {
+                SaRouter.match(SaHttpMethod.OPTIONS).stop();
+                SaRouter.match("/**", r -> StpUtil.checkLogin());
+            })
+            .setError(e -> {
+                SaHolder.getResponse()
+                    .setStatus(HttpStatus.UNAUTHORIZED.value())
+                    .setHeader("Content-Type", MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8");
+                return JSONUtil.toJsonStr(CloudResult.fail("401", "未登录或登录态已失效：" + e.getMessage()));
+            });
     }
 }

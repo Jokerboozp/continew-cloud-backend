@@ -84,6 +84,10 @@ public class DataPermissionSessionSyncService {
         dto.setSuperAdmin(userContext.isSuperAdmin());
         dto.setTenantAdmin(userContext.isTenantAdmin());
         dto.setRoles(roleScopes);
+        dto.setRoleCodes(
+            userContext.getRoleCodes() != null ? userContext.getRoleCodes() : Set.of());
+        dto.setPermissions(
+            userContext.getPermissions() != null ? userContext.getPermissions() : Set.of());
 
         SaSession session = StpUtil.getSessionByLoginId(userContext.getId(), false);
         if (session != null) {

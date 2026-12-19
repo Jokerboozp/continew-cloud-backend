@@ -16,8 +16,10 @@
 
 package top.continew.cloud.common.web.autoconfigure;
 
+import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.filter.SaServletFilter;
 import cn.dev33.satoken.same.SaSameUtil;
+import cn.dev33.satoken.stp.StpInterface;
 import cn.hutool.json.JSONUtil;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.ObjectProvider;
@@ -29,6 +31,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import top.continew.cloud.api.system.feign.RemoteDictApi;
 import top.continew.cloud.api.system.feign.RemoteLogApi;
 import top.continew.cloud.api.system.feign.RemoteUserApi;
@@ -40,6 +44,7 @@ import top.continew.cloud.common.web.filter.CloudContextFilter;
 import top.continew.cloud.common.web.idempotent.IdempotentAspect;
 import top.continew.cloud.common.web.lock.DistributedLockAspect;
 import top.continew.cloud.common.web.log.AsyncRemoteLogDao;
+import top.continew.cloud.common.web.security.CloudRedisStpInterface;
 import top.continew.starter.extension.datapermission.provider.DataPermissionUserDataProvider;
 import top.continew.starter.log.dao.LogDao;
 
@@ -81,7 +86,23 @@ public class CloudWebAutoConfiguration {
             .addInclude("/**")
             .addExclude(excludes)
             .setAuth(obj -> SaSameUtil.checkCurrentRequestToken())
-            .setError(e -> JSONUtil.toJsonStr(CloudResult.fail("403", "禁止绕过网关直连内部微服务")));
+            .setError(e -> {
+                SaHolder.getResponse()
+                    .setStatus(HttpStatus.FORBIDDEN.value())
+                    .setHeader("Content-Type", MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8");
+                return JSONUtil.toJsonStr(CloudResult.fail("403", "禁止绕过网关直连内部微服务"));
+            });
+    }
+
+    /**
+     * 注册基于共享 Redis Session 的零 RPC 权限与角色认证实现（continew-system 保留自有实现）
+     *
+     * @return StpInterface 实例
+     */
+    @Bean
+    @ConditionalOnMissingBean(StpInterface.class)
+    public StpInterface cloudRedisStpInterface() {
+        return new CloudRedisStpInterface();
     }
 
     /**

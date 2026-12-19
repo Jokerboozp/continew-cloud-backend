@@ -10,7 +10,8 @@ spring:
 
 sa-token:
   token-name: Authorization
-  token-prefix: Bearer
+  dynamic-active-timeout: true
+  jwt-secret-key: ${ACCESS_TOKEN_JWT_SECRET:C1C626D887634D838EDB8D3C5391E3DC}
   timeout: 86400
   active-timeout: 1800
   is-concurrent: true
