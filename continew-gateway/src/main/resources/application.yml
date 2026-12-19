@@ -22,19 +22,38 @@ spring:
           discovery:
             locator:
               enabled: false
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOriginPatterns: "*"
+                allowedMethods: "*"
+                allowedHeaders: "*"
+                allowCredentials: true
+                maxAge: 3600
           routes:
             - id: continew-system
               uri: lb://continew-system
               predicates:
-                - Path=/api/auth/**,/api/system/**,/api/tenant/**,/api/common/**,/api/captcha/**,/api/monitor/**,/api/schedule/**,/api/generator/**,/api/open/**
+                - Path=/api/auth/**,/api/system/**,/api/tenant/**,/api/common/**,/api/captcha/**,/api/dashboard/**,/api/monitor/**,/api/schedule/**,/api/generator/**,/api/open/**
               filters:
                 - StripPrefix=1
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 50
+                    redis-rate-limiter.burstCapacity: 100
+                    key-resolver: "#{@ipKeyResolver}"
             - id: biz-core-service
               uri: lb://biz-core-service
               predicates:
                 - Path=/api/biz/**
               filters:
                 - StripPrefix=1
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 50
+                    redis-rate-limiter.burstCapacity: 100
+                    key-resolver: "#{@ipKeyResolver}"
   config:
     import:
       - optional:nacos:application-common.yml
@@ -56,6 +75,12 @@ sa-token:
 nextdoc4j:
   gateway:
     enabled: true
+    strategy: discover
+    discover:
+      enabled: true
+      version: openapi3
+      excluded-services:
+        - continew-gateway
 
 management:
   endpoints:

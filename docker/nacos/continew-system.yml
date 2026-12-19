@@ -1,0 +1,9 @@
+# Nacos Data ID: continew-system.yml (Group: DEFAULT_GROUP)
+server:
+  port: 8001
+
+spring:
+  datasource:
+    url: jdbc:p6spy:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:continew_system}?options=-c%20TimeZone=Asia/Shanghai&stringtype=unspecified
+    username: ${DB_USER:postgres}
+    password: ${DB_PWD:123456}

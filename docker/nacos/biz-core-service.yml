@@ -1,0 +1,16 @@
+# Nacos Data ID: biz-core-service.yml (Group: DEFAULT_GROUP)
+server:
+  port: 8010
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:continew_biz}?options=-c%20TimeZone=Asia/Shanghai&stringtype=unspecified
+    username: ${DB_USER:postgres}
+    password: ${DB_PWD:123456}
+
+continew:
+  cloud:
+    web:
+      same-token-enabled: true
+      user-name-cache-ttl-seconds: 60
+      log-batch-size: 50

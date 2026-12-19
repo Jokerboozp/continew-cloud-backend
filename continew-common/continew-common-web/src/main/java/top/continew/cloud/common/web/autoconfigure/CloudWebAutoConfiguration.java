@@ -19,6 +19,7 @@ package top.continew.cloud.common.web.autoconfigure;
 import cn.dev33.satoken.filter.SaServletFilter;
 import cn.dev33.satoken.same.SaSameUtil;
 import cn.hutool.json.JSONUtil;
+import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
@@ -36,6 +37,8 @@ import top.continew.cloud.common.web.crane4j.RedisDictContainer;
 import top.continew.cloud.common.web.crane4j.RemoteUserNameContainer;
 import top.continew.cloud.common.web.datapermission.CloudRedisDataPermissionProvider;
 import top.continew.cloud.common.web.filter.CloudContextFilter;
+import top.continew.cloud.common.web.idempotent.IdempotentAspect;
+import top.continew.cloud.common.web.lock.DistributedLockAspect;
 import top.continew.cloud.common.web.log.AsyncRemoteLogDao;
 import top.continew.starter.extension.datapermission.provider.DataPermissionUserDataProvider;
 import top.continew.starter.log.dao.LogDao;
@@ -140,5 +143,31 @@ public class CloudWebAutoConfiguration {
             remoteLogApi,
             properties.getLogBatchSize(),
             properties.getLogQueueCapacity());
+    }
+
+    /**
+     * 注册基于 Redisson 的分布式幂等防重切面
+     *
+     * @param redissonClient Redisson 客户端
+     * @return 幂等切面
+     */
+    @Bean
+    @ConditionalOnBean(RedissonClient.class)
+    @ConditionalOnMissingBean
+    public IdempotentAspect idempotentAspect(RedissonClient redissonClient) {
+        return new IdempotentAspect(redissonClient);
+    }
+
+    /**
+     * 注册基于 Redisson 的分布式互斥锁切面
+     *
+     * @param redissonClient Redisson 客户端
+     * @return 分布式锁切面
+     */
+    @Bean
+    @ConditionalOnBean(RedissonClient.class)
+    @ConditionalOnMissingBean
+    public DistributedLockAspect distributedLockAspect(RedissonClient redissonClient) {
+        return new DistributedLockAspect(redissonClient);
     }
 }
