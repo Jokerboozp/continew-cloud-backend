@@ -77,6 +77,11 @@ mvn compile -Pformat
 2. `biz-core-service`（业务微服务模板，端口 `8010`，Nacos 服务名 `biz-core-service`）
 3. `continew-gateway`（统一网关入口，端口 `8000`，聚合文档 `http://localhost:8000/doc.html`）
 
+## 配套文档与学习计划
+
+- [AGENTS.md](AGENTS.md)：AI 编程规范与架构红线
+- [10 周微服务实战冲刺计划](docs/CONTINEW_CLOUD_10WEEK_SPRINT_PLAN.md)（含 [滴答清单 CSV](docs/dida365_continew_cloud_10week_plan.csv) 与 [纯文本日程](docs/study_plan_continew_cloud_10week_plain.txt)）
+
 ## 许可证
 
 本项目基于 [Apache-2.0](LICENSE) 协议开源。
