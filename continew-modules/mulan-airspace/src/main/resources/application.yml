@@ -1,0 +1,23 @@
+server:
+  port: ${SERVER_PORT:8012}
+
+spring:
+  application:
+    name: mulan-airspace
+  profiles:
+    active: @profiles.active@
+  cloud:
+    nacos:
+      server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+      username: ${NACOS_USER:nacos}
+      password: ${NACOS_PWD:ContiNew@2026!} # Nacos 3.3.1 默认强鉴权
+      discovery:
+        namespace: ${spring.profiles.active}
+      config:
+        namespace: ${spring.profiles.active}
+        file-extension: yaml
+  config:
+    import:
+      - optional:nacos:application-common.yml
+      - optional:nacos:application-db.yml
+      - optional:nacos:${spring.application.name}.yml

@@ -1,0 +1,23 @@
+# ==============================================================================
+# Nacos 服务私有配置：mulan-airspace.yml（Group: DEFAULT_GROUP）
+# 数据库：PostgreSQL 16+ / PostGIS（空间围栏与遥测轨迹）
+# ==============================================================================
+
+server:
+  port: 8012
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${AIRSPACE_DB_HOST:127.0.0.1}:${AIRSPACE_DB_PORT:5432}/${AIRSPACE_DB_NAME:mulan_airspace}?currentSchema=public&TimeZone=Asia/Shanghai
+    username: ${AIRSPACE_DB_USER:postgres}
+    password: ${AIRSPACE_DB_PWD:ContiNew@2026!}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  default-flat-param-object: true

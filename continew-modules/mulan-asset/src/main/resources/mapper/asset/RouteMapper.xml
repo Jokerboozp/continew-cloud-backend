@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.continew.admin.mulan.asset.mapper.RouteMapper">
+
+    <update id="updateRouteGeometryAndMetrics">
+        UPDATE mulan_route
+        SET geom           = ST_Force3DZ(ST_SetSRID(ST_GeomFromGeoJSON(#{geomGeoJson}), 4326)),
+            waypoint_count = ST_NPoints(ST_GeomFromGeoJSON(#{geomGeoJson})),
+            length_m       = ROUND(CAST(ST_Length(
+                    ST_SetSRID(ST_GeomFromGeoJSON(#{geomGeoJson}), 4326)::geography
+            ) AS numeric), 2)
+        WHERE id = #{id}
+          AND deleted = 0
+    </update>
+
+    <select id="selectGeomGeoJsonById" resultType="java.lang.String">
+        SELECT ST_AsGeoJSON(geom)
+        FROM mulan_route
+        WHERE id = #{id}
+          AND deleted = 0
+    </select>
+
+    <select id="selectIntersectingRouteIds" resultType="java.lang.Long">
+        SELECT id
+        FROM mulan_route
+        WHERE deleted = 0
+          AND status = 1
+          AND geom IS NOT NULL
+          AND ST_Intersects(
+                  geom,
+                  ST_SetSRID(ST_GeomFromGeoJSON(#{regionGeoJson}), 4326)
+              )
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

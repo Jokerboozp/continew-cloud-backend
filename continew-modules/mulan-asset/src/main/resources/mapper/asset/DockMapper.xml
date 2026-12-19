@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.continew.admin.mulan.asset.mapper.DockMapper">
+
+    <update id="updateLocationPoint">
+        UPDATE mulan_dock
+        SET location = ST_SetSRID(ST_MakePoint(#{longitude}, #{latitude}), 4326)
+        WHERE id = #{id}
+          AND deleted = 0
+    </update>
+
+    <select id="selectLocationGeoJsonById" resultType="java.lang.String">
+        SELECT ST_AsGeoJSON(location)
+        FROM mulan_dock
+        WHERE id = #{id}
+          AND deleted = 0
+    </select>
+
+    <select id="selectCoveringDocks" resultType="top.continew.admin.mulan.asset.model.resp.DockCoverageResp">
+        SELECT d.id                                                                            AS id,
+               d.dept_id                                                                       AS deptId,
+               d.dock_sn                                                                       AS dockSn,
+               d.dock_name                                                                     AS dockName,
+               d.dock_type                                                                     AS dockType,
+               d.coverage_radius_m                                                             AS coverageRadiusM,
+               d.online_status                                                                 AS onlineStatus,
+               ST_X(d.location)                                                                AS longitude,
+               ST_Y(d.location)                                                                AS latitude,
+               ROUND(CAST(ST_Distance(
+                       d.location::geography,
+                       ST_SetSRID(ST_MakePoint(#{longitude}, #{latitude}), 4326)::geography
+               ) AS numeric), 2)                                                               AS distanceM
+        FROM mulan_dock d
+        WHERE d.deleted = 0
+          AND d.status = 1
+          AND d.location IS NOT NULL
+          <if test="dockType != null and dockType != ''">
+              AND d.dock_type = #{dockType}
+          </if>
+          AND ST_DWithin(
+                  d.location::geography,
+                  ST_SetSRID(ST_MakePoint(#{longitude}, #{latitude}), 4326)::geography,
+                  d.coverage_radius_m
+              )
+        ORDER BY distanceM ASC
+    </select>
+
+</mapper>

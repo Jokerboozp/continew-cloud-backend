@@ -1,0 +1,4 @@
+databaseChangeLog:
+  # 木兰低空资源台账域（mulan_asset 独立库 + PostGIS）
+  - include:
+      file: db/changelog/postgresql/mulan_asset_schema.sql

@@ -1,0 +1,4 @@
+databaseChangeLog:
+  # 木兰空域与围栏监管域（mulan_airspace 独立库 + PostGIS）
+  - include:
+      file: db/changelog/postgresql/mulan_airspace_schema.sql

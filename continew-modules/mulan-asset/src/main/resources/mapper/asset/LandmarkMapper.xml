@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="top.continew.admin.mulan.asset.mapper.LandmarkMapper">
+
+    <update id="updateGeometry">
+        UPDATE mulan_landmark
+        SET geom = ST_SetSRID(ST_GeomFromGeoJSON(#{geomGeoJson}), 4326)
+        WHERE id = #{id}
+          AND deleted = 0
+    </update>
+
+    <select id="selectGeomGeoJsonById" resultType="java.lang.String">
+        SELECT ST_AsGeoJSON(geom)
+        FROM mulan_landmark
+        WHERE id = #{id}
+          AND deleted = 0
+    </select>
+
+    <select id="clipByDockCoverage" resultType="java.lang.String">
+        SELECT ST_AsGeoJSON(
+                       ST_Intersection(
+                               l.geom,
+                               ST_Buffer(d.location::geography, d.coverage_radius_m)::geometry
+                       )
+               )
+        FROM mulan_landmark l
+                 INNER JOIN mulan_dock d ON d.id = #{dockId} AND d.deleted = 0
+        WHERE l.id = #{landmarkId}
+          AND l.deleted = 0
+          AND l.geom IS NOT NULL
+          AND d.location IS NOT NULL
+          AND ST_Intersects(
+                  l.geom,
+                  ST_Buffer(d.location::geography, d.coverage_radius_m)::geometry
+              )
+    </select>
+
+</mapper>

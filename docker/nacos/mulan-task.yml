@@ -1,0 +1,23 @@
+# ==============================================================================
+# Nacos 服务私有配置：mulan-task.yml（Group: DEFAULT_GROUP）
+# 数据库：PostgreSQL 16+ / PostGIS
+# ==============================================================================
+
+server:
+  port: 8013
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${TASK_DB_HOST:127.0.0.1}:${TASK_DB_PORT:5432}/${TASK_DB_NAME:mulan_task}?currentSchema=public&TimeZone=Asia/Shanghai
+    username: ${TASK_DB_USER:postgres}
+    password: ${TASK_DB_PWD:ContiNew@2026!}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  default-flat-param-object: true

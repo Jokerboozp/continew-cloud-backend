@@ -1,0 +1,4 @@
+databaseChangeLog:
+  # 木兰任务工单与架次域（mulan_task 独立库 + PostGIS）
+  - include:
+      file: db/changelog/postgresql/mulan_task_schema.sql

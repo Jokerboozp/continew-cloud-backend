@@ -17,5 +17,9 @@
 
     <modules>
         <module>biz-core-service</module>
+        <module>mulan-asset</module>
+        <module>mulan-airspace</module>
+        <module>mulan-task</module>
+        <module>mulan-iot</module>
     </modules>
 </project>

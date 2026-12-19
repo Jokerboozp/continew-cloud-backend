@@ -35,13 +35,18 @@ continew-cloud
 │   └── continew-common-feign         # OpenFeign 拦截器（Same-Token / 租户 / Token / TraceId 透传）与错误解码器
 ├── continew-api                      # 跨服务契约层（仅放 Feign Client、降级工厂与 DTO）
 │   ├── continew-api-system           # RemoteUserApi / RemoteDictApi / RemoteTenantApi / RemoteLogApi
-│   └── continew-api-biz              # RemoteBizDemoApi 业务契约示例
+│   ├── continew-api-biz              # RemoteBizDemoApi 业务契约示例
+│   └── continew-api-mulan            # 木兰低空业务跨服务契约（MulanAssetFeignClient / DroneBasicDTO）
 ├── continew-gateway                  # 独立网关服务 [8000]（纯 WebFlux + Sa-Token Reactor + NextDoc4j 聚合）
 ├── continew-system                   # 原 ContiNew Admin 系统核心域
 ├── continew-plugin                   # 原 ContiNew Admin 插件集合（open / tenant / schedule / generator）
 ├── continew-server                   # 系统底座启动服务 [8001]（Nacos 注册为 continew-system，暴露 /inner/**）
 ├── continew-modules                  # 独立演进的业务微服务目录
-│   └── biz-core-service              # 业务微服务模板 [8010]（PostgreSQL + Feign + Crane4j + 异步日志）
+│   ├── biz-core-service              # 业务微服务模板 [8010]（PostgreSQL + Feign + Crane4j + 异步日志）
+│   ├── mulan-asset                   # 木兰低空资源台账服务（机巢 / 无人机 / 载荷 / 飞手 / 航线 / 地标）
+│   ├── mulan-airspace                # 木兰空域与电子围栏服务（PostGIS 空间索引与按月分区遥测）
+│   ├── mulan-task                    # 木兰飞行任务与架次调度服务
+│   └── mulan-iot                     # 木兰无人机物联接入服务
 └── docker/                           # PostgreSQL 16 + Redis 7.4 + Nacos 3.0.3 编排与配置模板
 ```
 

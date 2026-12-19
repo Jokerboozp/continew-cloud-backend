@@ -1,0 +1,23 @@
+# ==============================================================================
+# Nacos 服务私有配置：mulan-asset.yml（Group: DEFAULT_GROUP）
+# 数据库：PostgreSQL 16+ / PostGIS（默认复用 continew_admin 或切换至独立 mulan_asset 库）
+# ==============================================================================
+
+server:
+  port: 8011
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${ASSET_DB_HOST:127.0.0.1}:${ASSET_DB_PORT:5432}/${ASSET_DB_NAME:mulan_asset}?currentSchema=public&TimeZone=Asia/Shanghai
+    username: ${ASSET_DB_USER:postgres}
+    password: ${ASSET_DB_PWD:ContiNew@2026!}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  default-flat-param-object: true

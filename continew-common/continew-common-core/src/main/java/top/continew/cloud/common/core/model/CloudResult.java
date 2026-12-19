@@ -77,6 +77,17 @@ public class CloudResult<T> implements Serializable {
     }
 
     /**
+     * 构造失败响应（默认错误码 500）
+     *
+     * @param msg 错误消息
+     * @param <T> 数据类型
+     * @return 失败响应
+     */
+    public static <T> CloudResult<T> fail(String msg) {
+        return fail("500", msg);
+    }
+
+    /**
      * 构造失败响应
      *
      * @param code 错误码

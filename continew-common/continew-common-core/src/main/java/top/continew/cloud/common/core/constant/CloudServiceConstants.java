@@ -40,6 +40,26 @@ public final class CloudServiceConstants {
     public static final String BIZ_CORE_SERVICE = "biz-core-service";
 
     /**
+     * 木兰低空资源台账服务名
+     */
+    public static final String MULAN_ASSET = "mulan-asset";
+
+    /**
+     * 木兰空域管理与围栏服务名
+     */
+    public static final String MULAN_AIRSPACE = "mulan-airspace";
+
+    /**
+     * 木兰飞行任务与架次服务名
+     */
+    public static final String MULAN_TASK = "mulan-task";
+
+    /**
+     * 木兰无人机物联接入服务名
+     */
+    public static final String MULAN_IOT = "mulan-iot";
+
+    /**
      * Redis 字典缓存前缀（规范：sys:dict:{code}）
      */
     public static final String REDIS_DICT_KEY_PREFIX = "sys:dict:";

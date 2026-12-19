@@ -1,0 +1,4 @@
+databaseChangeLog:
+  # 木兰物联接入与流媒体域（mulan_iot 独立库）
+  - include:
+      file: db/changelog/postgresql/mulan_iot_schema.sql

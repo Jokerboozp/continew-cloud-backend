@@ -1,0 +1,23 @@
+# ==============================================================================
+# Nacos 服务私有配置：mulan-iot.yml（Group: DEFAULT_GROUP）
+# 数据库：PostgreSQL 16+ / PostGIS
+# ==============================================================================
+
+server:
+  port: 8014
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${IOT_DB_HOST:127.0.0.1}:${IOT_DB_PORT:5432}/${IOT_DB_NAME:mulan_iot}?currentSchema=public&TimeZone=Asia/Shanghai
+    username: ${IOT_DB_USER:postgres}
+    password: ${IOT_DB_PWD:ContiNew@2026!}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  default-flat-param-object: true

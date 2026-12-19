@@ -116,6 +116,11 @@
                 <artifactId>continew-api-biz</artifactId>
                 <version>${revision}</version>
             </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>continew-api-mulan</artifactId>
+                <version>${revision}</version>
+            </dependency>
 
             <!-- 7. 系统底座与插件模块 -->
             <dependency>
