@@ -20,7 +20,7 @@
 
     <name>${project.artifactId}</name>
     <description>ContiNew Cloud —— 基于 ContiNew Admin + Spring Cloud Alibaba + PostgreSQL 的「保底座、拆业务」最小微服务架构。</description>
-    <url>https://github.com/Jokerboozp/continew-cloud</url>
+    <url>https://github.com/Jokerboozp/continew-cloud-backend</url>
 
     <modules>
         <module>continew-common</module>

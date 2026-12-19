@@ -1,6 +1,6 @@
 # ContiNew Cloud
 
-[![CI](https://github.com/Jokerboozp/continew-cloud/actions/workflows/ci.yml/badge.svg)](https://github.com/Jokerboozp/continew-cloud/actions/workflows/ci.yml)
+[![CI](https://github.com/Jokerboozp/continew-cloud-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/Jokerboozp/continew-cloud-backend/actions/workflows/ci.yml)
 
 **ContiNew Cloud** 是基于 [ContiNew Admin 4.2.0](https://github.com/continew-org/continew-admin)（ContiNew Starter 2.17.0 / Spring Boot 3.5）构建的 **「保底座、拆业务」最小 Spring Cloud Alibaba 微服务架构**，全量采用 **PostgreSQL 16+** 数据库，完整保留 ContiNew 代码规范（Enforcer + Spotless + Checkstyle + SpotBugs 四道静态质量门禁）与 Starter 开发体验。
 
