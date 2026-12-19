@@ -79,6 +79,7 @@ mvn compile -Pformat
 
 ## 配套文档与学习计划
 
+- 配套前端仓库：[continew-cloud-front](https://github.com/Jokerboozp/continew-cloud-front)
 - [AGENTS.md](AGENTS.md)：AI 编程规范与架构红线
 - [10 周微服务实战冲刺计划](docs/CONTINEW_CLOUD_10WEEK_SPRINT_PLAN.md)（含 [滴答清单 CSV](docs/dida365_continew_cloud_10week_plan.csv) 与 [纯文本日程](docs/study_plan_continew_cloud_10week_plain.txt)）
 
