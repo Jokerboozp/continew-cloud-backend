@@ -1,0 +1,19 @@
+# Nacos Data ID: application-db.yml (Group: DEFAULT_GROUP)
+# 所有 Servlet 微服务共享的 PostgreSQL + MyBatis-Plus 公共配置模板
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: assign_id

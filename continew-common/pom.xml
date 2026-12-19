@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>top.continew.cloud</groupId>
+        <artifactId>continew-cloud</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>continew-common</artifactId>
+    <packaging>pom</packaging>
+
+    <name>${project.artifactId}</name>
+    <description>公共基础层（按 WebFlux 与 Servlet 技术栈严格隔离）</description>
+
+    <modules>
+        <module>continew-common-core</module>
+        <module>continew-common-admin</module>
+        <module>continew-common-web</module>
+        <module>continew-common-feign</module>
+    </modules>
+</project>

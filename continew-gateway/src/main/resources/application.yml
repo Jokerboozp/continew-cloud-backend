@@ -1,0 +1,64 @@
+server:
+  port: ${GATEWAY_PORT:8000}
+
+spring:
+  application:
+    name: continew-gateway
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:@profiles.active@}
+  cloud:
+    nacos:
+      server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+      username: ${NACOS_USER:nacos}
+      password: ${NACOS_PWD:nacos}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:public}
+      config:
+        namespace: ${NACOS_NAMESPACE:public}
+        file-extension: yaml
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            - id: continew-system
+              uri: lb://continew-system
+              predicates:
+                - Path=/api/auth/**,/api/system/**,/api/tenant/**,/api/common/**,/api/captcha/**,/api/monitor/**,/api/schedule/**,/api/generator/**,/api/open/**
+              filters:
+                - StripPrefix=1
+            - id: biz-core-service
+              uri: lb://biz-core-service
+              predicates:
+                - Path=/api/biz/**
+              filters:
+                - StripPrefix=1
+  config:
+    import:
+      - optional:nacos:application-common.yml
+      - optional:nacos:${spring.application.name}.yml
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PWD:123456}
+      database: ${REDIS_DB:0}
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  is-concurrent: true
+  is-share: false
+  is-log: false
+
+nextdoc4j:
+  gateway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
