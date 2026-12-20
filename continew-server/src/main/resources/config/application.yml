@@ -16,8 +16,8 @@ application:
     url: https://charles7c.top
   ## 许可协议信息配置
   license:
-    name: Apache-2.0
-    url: https://github.com/continew-org/continew-admin/blob/dev/LICENSE
+    name: MITNC-1.0
+    url: https://github.com/Jokerboozp/continew-cloud-backend/blob/main/LICENSE
 
 --- ### 服务器配置
 server:

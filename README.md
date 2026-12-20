@@ -85,4 +85,6 @@ mvn compile -Pformat
 
 ## 许可证
 
-本项目基于 [Apache-2.0](LICENSE) 协议开源。
+本项目的原创内容采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。该协议对 Anthropic 及其关联方等设有限制，详见第 2 条。
+
+ContiNew Admin 的上游代码保留 [Apache-2.0 许可证及版权声明](LICENSES/Apache-2.0.txt)。另有许可声明的文件和第三方组件遵循各自的许可证。

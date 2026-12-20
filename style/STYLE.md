@@ -8,7 +8,7 @@ OCN-CodeStyle（OCN 即 OpenContiNew 缩写）基于 Apache Nacos 社区代码�
 | `ocn-idea-code-style.xml` | IntelliJ IDEA Code Style Scheme（与 Eclipse Formatter 同源映射，仅覆盖 Java/XML） |
 | `ocn-checkstyle.xml` | Checkstyle 规则（Maven `validate` 阶段门禁） |
 | `ocn-spotbugs-exclude.xml` | SpotBugs 排除清单（豁免需留痕） |
-| `license-header` | License Header 模板（Spotless 校验与补全） |
+| `mitnc-header.regex`、`apache-header.regex` | Checkstyle 逐行校验的两种 Java 文件头 |
 
 ## IntelliJ IDEA
 
@@ -61,8 +61,21 @@ Spotless 使用 Eclipse JDT 格式化引擎执行 `ocn-eclipse-formatter.xml`，
 | 空行保留 | 1 行 |
 | 行尾空白 | 禁止（`trimTrailingWhitespace` 强制，空行必须完全空白） |
 | Import | 自动清理无用 import |
-| License Header | `validate` 阶段校验，缺失或不符合自动补全 |
+| License Header | Checkstyle 校验两种文件头，Spotless 仅为以 `package` 开头的文件补上 MITNC-1.0 声明 |
 | 区间跳过 | `// @formatter:off` 与 `// @formatter:on` 之间的代码不参与格式化 |
+
+### Java 文件头
+
+新增原创文件使用 [MITNC-1.0](../LICENSE)。运行 `./mvnw compile -Pformat` 时，Spotless 会为直接以 `package` 开头的文件补上以下声明。
+
+```java
+/*
+ * Copyright (c) 2026 Jokerboozp
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.0
+ */
+```
+
+保留现有的 [Apache-2.0](../LICENSES/Apache-2.0.txt) 文件头。引入其他许可证的代码时，保留原始声明，并为该声明增加对应的 Checkstyle 校验规则。
 
 ### 与 IDE 格式化的关系
 

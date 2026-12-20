@@ -7,6 +7,10 @@
     <property name="severity" value="error"/>
     <property name="fileExtensions" value="java, properties, xml"/>
     
+    <module name="MultiFileRegexpHeader">
+        <property name="fileExtensions" value="java"/>
+        <property name="headerFiles" value="${config_loc}/apache-header.regex,${config_loc}/mitnc-header.regex"/>
+    </module>
     <module name="FileTabCharacter">
         <property name="eachLine" value="true"/>
     </module>

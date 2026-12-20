@@ -103,8 +103,8 @@
 提交 Java 源码或 POM 变更前，**必须**确保 `./mvnw verify` 全绿通过：
 
 1. **Enforcer**（`validate`）：Maven `[3.9, 4)`、JDK `17+`、禁止 POM 重复依赖版本、依赖字节码上限 Java 17。
-2. **Spotless**（`validate`）：基于 `style/ocn-eclipse-formatter.xml` 强制 4 空格缩进、100 字符行宽、清理无用 import、去除行尾空白、补齐 Apache-2.0 License Header（`style/license-header`）。
-3. **Checkstyle**（`validate`）：基于 `style/ocn-checkstyle.xml`（阿里巴巴 P3C 语义规则）强制检查源码与测试源码。
+2. **Spotless**（`validate`）：基于 `style/ocn-eclipse-formatter.xml` 强制 4 空格缩进、100 字符行宽、清理无用 import、去除行尾空白、为直接以 `package` 开头的原创 Java 文件补齐 MITNC-1.0 文件头。
+3. **Checkstyle**（`validate`）：基于 `style/ocn-checkstyle.xml`（阿里巴巴 P3C 语义规则）检查源码与测试源码，校验 MITNC-1.0 和 Apache-2.0 两种文件头。
 4. **SpotBugs**（`verify`）：`effort=Max`、`threshold=High` 字节码缺陷扫描，排除规则见 `style/ocn-spotbugs-exclude.xml`。
 
 > **无需跑门禁**：仅修改 `*.md`、`application*.yml`、`docker/**` 或 `.github/workflows/**` 时不触发 Java 静态门禁，可直接提交。
@@ -120,7 +120,7 @@
 | 控制流与空行 | `if / else / for / while / do-while` 必须带大括号；连续空行最多 1 行 |
 | Javadoc 注释 | 类注释必须含 `@author` 与 `@since`（版本号如 `1.0.0`，禁止日期）；public 方法必须带 Javadoc；方法级禁止 `@author` |
 | 重载与全限定名 | 同组重载方法必须相邻声明；禁止在代码正文内联全限定类名 |
-| License Header | 每个 Java 文件顶部必须包含 `style/license-header` 中的 Apache-2.0 声明 |
+| License Header | 新增原创 Java 文件使用 MITNC-1.0，保留已有 Apache-2.0 文件头和第三方版权声明，详见 [style/STYLE.md](style/STYLE.md) |
 | Lombok 约定 | 见根目录 `lombok.config`：禁用 `@val`、`@Log4j`、`@Log4j2`，统一使用 `@Slf4j` |
 
 ## Git 与 CI 约定

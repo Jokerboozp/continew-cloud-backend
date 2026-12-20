@@ -21,6 +21,13 @@
     <name>${project.artifactId}</name>
     <description>ContiNew Cloud —— 基于 ContiNew Admin + Spring Cloud Alibaba + PostgreSQL 的「保底座、拆业务」最小微服务架构。</description>
     <url>https://github.com/Jokerboozp/continew-cloud-backend</url>
+    <licenses>
+        <license>
+            <name>LicenseRef-MITNC-1.0</name>
+            <url>https://github.com/Jokerboozp/continew-cloud-backend/blob/main/LICENSE</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <modules>
         <module>continew-common</module>
@@ -244,9 +251,17 @@
                         </eclipse>
                         <removeUnusedImports/>
                         <trimTrailingWhitespace/>
-                        <licenseHeader>
-                            <file>${maven.multiModuleProjectDirectory}/style/license-header</file>
-                        </licenseHeader>
+                        <!-- 仅为无文件头的 Java 源码补充 MITNC，已有版权声明交给 Checkstyle 校验。 -->
+                        <replaceRegex>
+                            <name>addProjectLicense</name>
+                            <searchRegex>\A(package\s)</searchRegex>
+                            <replacement>/*
+ * Copyright (c) 2026 Jokerboozp
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.0
+ */
+
+$1</replacement>
+                        </replaceRegex>
                     </java>
                 </configuration>
                 <executions>
@@ -272,6 +287,7 @@
                 </dependencies>
                 <configuration>
                     <configLocation>${maven.multiModuleProjectDirectory}/style/ocn-checkstyle.xml</configLocation>
+                    <propertyExpansion>config_loc=${maven.multiModuleProjectDirectory}/style</propertyExpansion>
                     <includeTestSourceDirectory>true</includeTestSourceDirectory>
                     <inputEncoding>UTF-8</inputEncoding>
                     <consoleOutput>true</consoleOutput>
