@@ -17,6 +17,8 @@
 package top.continew.cloud.gateway.config;
 
 import cn.dev33.satoken.context.SaHolder;
+import cn.dev33.satoken.dao.SaTokenDao;
+import cn.dev33.satoken.dao.SaTokenDaoForRedisson;
 import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.reactor.filter.SaReactorFilter;
 import cn.dev33.satoken.router.SaHttpMethod;
@@ -25,10 +27,15 @@ import cn.dev33.satoken.stp.StpLogic;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.json.JSONUtil;
 import lombok.RequiredArgsConstructor;
+import org.redisson.api.RedissonClient;
+import org.redisson.codec.JsonJacksonCodec;
+import org.redisson.spring.starter.RedissonAutoConfigurationCustomizer;
+import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.server.reactive.ServerHttpResponse;
 import top.continew.cloud.common.core.model.CloudResult;
 
 /**
@@ -45,6 +52,23 @@ import top.continew.cloud.common.core.model.CloudResult;
 public class SaTokenGatewayConfig {
 
     private final GatewaySecurityProperties securityProperties;
+
+    // 与系统服务保持相同编码，否则活跃时间带有 JSON 引号，Same-Token 也无法互认。
+    @Bean
+    RedissonAutoConfigurationCustomizer sessionCodec(RedisProperties redis) {
+        return config -> {
+            config.setCodec(new JsonJacksonCodec());
+            if ("".equals(redis.getPassword()) && redis.getCluster() == null
+                && redis.getSentinel() == null && redis.getUrl() == null) {
+                config.useSingleServer().setPassword(null);
+            }
+        };
+    }
+
+    @Bean
+    SaTokenDao sessionDao(RedissonClient client) {
+        return new SaTokenDaoForRedisson(client);
+    }
 
     /**
      * 对齐 continew-server 的 jwt-simple 模式
@@ -72,10 +96,12 @@ public class SaTokenGatewayConfig {
                 SaRouter.match("/**", r -> StpUtil.checkLogin());
             })
             .setError(e -> {
-                SaHolder.getResponse()
-                    .setStatus(HttpStatus.UNAUTHORIZED.value())
-                    .setHeader("Content-Type", MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8");
-                return JSONUtil.toJsonStr(CloudResult.fail("401", "未登录或登录态已失效：" + e.getMessage()));
+                // Sa-Token 1.45 的 setStatus 仍调用 Spring 5 的 HttpStatus 方法签名。
+                ServerHttpResponse response =
+                    (ServerHttpResponse) SaHolder.getResponse().getSource();
+                response.setStatusCode(HttpStatus.UNAUTHORIZED);
+                response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
+                return JSONUtil.toJsonStr(CloudResult.fail("401", "未登录或登录态已失效"));
             });
     }
 }

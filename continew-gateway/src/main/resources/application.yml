@@ -5,7 +5,7 @@ spring:
   application:
     name: continew-gateway
   profiles:
-    active: ${SPRING_PROFILES_ACTIVE:@profiles.active@}
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   cloud:
     nacos:
       server-addr: ${NACOS_ADDR:127.0.0.1:8848}
@@ -42,6 +42,17 @@ spring:
                   args:
                     redis-rate-limiter.replenishRate: 50
                     redis-rate-limiter.burstCapacity: 100
+                    key-resolver: "#{@ipKeyResolver}"
+            - id: continew-ai
+              uri: lb://continew-ai
+              predicates:
+                - Path=/api/ai/**
+              filters:
+                - StripPrefix=1
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 5
+                    redis-rate-limiter.burstCapacity: 10
                     key-resolver: "#{@ipKeyResolver}"
             - id: biz-core-service
               uri: lb://biz-core-service
@@ -111,6 +122,7 @@ spring:
 
 sa-token:
   token-name: Authorization
+  token-prefix: Bearer
   dynamic-active-timeout: true
   jwt-secret-key: ${ACCESS_TOKEN_JWT_SECRET:C1C626D887634D838EDB8D3C5391E3DC}
   is-concurrent: true

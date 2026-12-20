@@ -16,6 +16,7 @@
     <description>独立演进的业务微服务目录</description>
 
     <modules>
+        <module>continew-ai</module>
         <module>biz-core-service</module>
         <module>mulan-asset</module>
         <module>mulan-airspace</module>

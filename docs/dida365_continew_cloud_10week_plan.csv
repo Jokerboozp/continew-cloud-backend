@@ -1,13 +1,13 @@
 ﻿Folder Name,List Name,Title,Kind,Tags,Content,Is Check list,Start Date,Due Date,Reminder,Repeat,Priority,Status
-ContiNew Cloud,10周微服务冲刺,[2026-12-20] `R1 + W2-D1 + W11-D1/D2`：启动 `docker/docker-compose...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
+ContiNew Cloud,10周微服务冲刺,[2026-12-20] [Spring AI] `R1 + W2-D1 + W11-D1 + W11-D2`：启动 `docker/docker-compose...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
 时长：日 8h
-任务：`R1 + W2-D1 + W11-D1/D2`：启动 `docker/docker-compose.yml`（PostGIS 16 + Redis 7.4 + Nacos 3.0.3），依次拉起 `continew-server`(8001)、`continew-gateway`(8000) 与 `biz-core-service`(8010)，验证 Nacos 注册/配置热更新与 `/doc.html` 聚合文档；在 `mulan-iot` 落地 `TelemetryIngestPipeline` `volatile` 停机开关 + `LongAdder` 计数器",N,2026-12-20T09:00:00+0800,2026-12-20T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2026-12-21] `W13-D1`：梳理 `continew-cloud` 24 模块边界与 6 个 PostgreS...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
+任务：`R1 + W2-D1 + W11-D1 + W11-D2`：启动 `docker/docker-compose.yml`（PostGIS 16 + Redis 7.4 + Nacos 3.0.3），依次拉起 `continew-server`(8001)、`continew-gateway`(8000) 与 `biz-core-service`(8010)，验证 Nacos 注册/配置热更新与 `/doc.html` 聚合文档；在 `mulan-iot` 落地 `TelemetryIngestPipeline` `volatile` 停机开关 + `LongAdder` 计数器 · Spring AI（30 分钟）`continew-ai` / `AiApplication`，起服务并核对 8015、Nacos 与独立库，记录配置来源，不抄密钥",N,2026-12-20T09:00:00+0800,2026-12-20T22:00:00+0800,,,3,0
+ContiNew Cloud,10周微服务冲刺,[2026-12-21] [Spring AI] `W13-D1`：梳理 `continew-cloud` 25 模块边界与 7 个 PostgreS...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
 时长：一 6h
-任务：`W13-D1`：梳理 `continew-cloud` 24 模块边界与 6 个 PostgreSQL 独立库；完善 `continew-api-mulan` OpenFeign 契约与 `MulanEventTopics` 主题，验证 `continew-gateway` 路由（`/api/mulan/**`）与 `InnerPathBlockGlobalFilter` 拦截公网 `/inner/**`",N,2026-12-21T09:00:00+0800,2026-12-21T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2026-12-22] `W2-D4 + W2-D5`：精读 `CloudContextFilter`（`X-Tenant-...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
+任务：`W13-D1`：梳理 `continew-cloud` 25 模块边界与 7 个 PostgreSQL 独立库；完善 `continew-api-mulan` OpenFeign 契约与 `MulanEventTopics` 主题，验证 `continew-gateway` 路由（`/api/mulan/**`）与 `InnerPathBlockGlobalFilter` 拦截公网 `/inner/**` · Spring AI（30 分钟）`continew-ai` / `ChatController`，画出 Gateway → AI → 系统鉴权与模型两条路径，发一次普通对话",N,2026-12-21T09:00:00+0800,2026-12-21T22:00:00+0800,,,3,0
+ContiNew Cloud,10周微服务冲刺,[2026-12-22] [Spring AI] `W2-D4 + W2-D5`：精读 `CloudContextFilter`（`X-Tenant-...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
 时长：二 6h
-任务：`W2-D4 + W2-D5`：精读 `CloudContextFilter`（`X-Tenant-Id` / `X-Trace-Id` 恢复与 `finally` 清理）和 `FeignContextInterceptor`；完善 `mulan-asset` 无人机/机巢/载荷台账与 `/inner/mulan/asset/**` 内部接口；在 `mulan-iot` 实现设备 SN 并发索引与匿名回调上下文隔离",N,2026-12-22T09:00:00+0800,2026-12-22T22:00:00+0800,,,3,0
+任务：`W2-D4 + W2-D5`：精读 `CloudContextFilter`（`X-Tenant-Id` / `X-Trace-Id` 恢复与 `finally` 清理）和 `FeignContextInterceptor`；完善 `mulan-asset` 无人机/机巢/载荷台账与 `/inner/mulan/asset/**` 内部接口；在 `mulan-iot` 实现设备 SN 并发索引与匿名回调上下文隔离 · Spring AI（30 分钟）`continew-ai` / `RemoteAiAccessApi`，换用户和租户读取同一个会话，分别记录拒绝结果和模型调用次数",N,2026-12-22T09:00:00+0800,2026-12-22T22:00:00+0800,,,3,0
 ContiNew Cloud,10周微服务冲刺,[2026-12-23] `W2-D6`：在 `mulan-iot` 实现 `DroneSessionRegistry`（`o...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
 时长：三 6h
 任务：`W2-D6`：在 `mulan-iot` 实现 `DroneSessionRegistry`（`open`/`heartbeat`/`close`/`evictExpired`，连接代次防旧断线覆盖新连接）+ 并发单测",N,2026-12-23T09:00:00+0800,2026-12-23T22:00:00+0800,,,3,0
@@ -32,9 +32,9 @@ ContiNew Cloud,10周微服务冲刺,[2026-12-30] `W7-D2`：落地 `AirspaceAlarm
 ContiNew Cloud,10周微服务冲刺,[2026-12-31] `W7-D3`：在 `mulan-iot` 编写 `@DeviceCommandAudit` AOP...,TEXT,continew-cloud,"W02（12/27 周日 ～ 01/01 周五，38h，周六休）：`mulan-airspace` 微服务 100% 完工与全链路 TraceId
 时长：四 6h
 任务：`W7-D3`：在 `mulan-iot` 编写 `@DeviceCommandAudit` AOP 切面自动落库 `mulan_device_command_log`；补齐 `mulan-airspace` 核心 Service 单元测试",N,2026-12-31T09:00:00+0800,2026-12-31T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-01-01] `W7-D5 + W11-D6`：贯通 `X-Trace-Id` 跨 `TraceIdGlobalF...,TEXT,continew-cloud,"W02（12/27 周日 ～ 01/01 周五，38h，周六休）：`mulan-airspace` 微服务 100% 完工与全链路 TraceId
+ContiNew Cloud,10周微服务冲刺,[2027-01-01] [Spring AI] `W7-D5 + W11-D6`：贯通 `X-Trace-Id` 跨 `TraceIdGlobalF...,TEXT,continew-cloud,"W02（12/27 周日 ～ 01/01 周五，38h，周六休）：`mulan-airspace` 微服务 100% 完工与全链路 TraceId
 时长：五 6h
-任务：`W7-D5 + W11-D6`：贯通 `X-Trace-Id` 跨 `TraceIdGlobalFilter` → `FeignContextInterceptor` → `CloudContextFilter` → 异步线程池/MQTT 回调的透传与 MDC 清理，全仓 `./mvnw verify` 绿灯",N,2027-01-01T09:00:00+0800,2027-01-01T22:00:00+0800,,,3,0
+任务：`W7-D5 + W11-D6`：贯通 `X-Trace-Id` 跨 `TraceIdGlobalFilter` → `FeignContextInterceptor` → `CloudContextFilter` → 异步线程池/MQTT 回调的透传与 MDC 清理，全仓 `./mvnw verify` 绿灯 · Spring AI（30 分钟）`continew-ai` / `ChatService`，用 curl -N 观察 start、delta、done，核对 Feign 的 TraceId，比较首字与总耗时",N,2027-01-01T09:00:00+0800,2027-01-01T22:00:00+0800,,,3,0
 ContiNew Cloud,10周微服务冲刺,[2027-01-03] `W6-D1 + W6-D2`：封装 Redis 300 点环/快照 KV/超时 ZSet；在 `m...,TEXT,continew-cloud,"W03（01/03 周日 ～ 01/08 周五，38h，周六休）：`mulan-task` 微服务核心与缓存/分布式锁治理
 时长：日 8h
 任务：`W6-D1 + W6-D2`：封装 Redis 300 点环/快照 KV/超时 ZSet；在 `mulan-iot` 落地 `RcCredentialController`（CRUD + `/activate` + 短 TTL 空值防穿透）",N,2027-01-03T09:00:00+0800,2027-01-03T22:00:00+0800,,,3,0
@@ -47,9 +47,9 @@ ContiNew Cloud,10周微服务冲刺,[2027-01-05] `W6-D4`：交付 `OrderControll
 ContiNew Cloud,10周微服务冲刺,[2027-01-06] `W6-D7`：禁飞区 Caffeine + Redis Pub/Sub 二级缓存失效广播 + 遥测...,TEXT,continew-cloud,"W03（01/03 周日 ～ 01/08 周五，38h，周六休）：`mulan-task` 微服务核心与缓存/分布式锁治理
 时长：三 6h
 任务：`W6-D7`：禁飞区 Caffeine + Redis Pub/Sub 二级缓存失效广播 + 遥测快照 Redis Lua 按 `sample_time_ms`/`rev` 单调递增防乱序覆盖；验证 `RedisDictContainer` 与 `RemoteUserNameContainer` 零 N+1",N,2027-01-06T09:00:00+0800,2027-01-06T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-01-07] `W5-D4`：终止任务与批量改派按 `id ASC` 固定顺序加锁防死锁；交付 `MediaAss...,TEXT,continew-cloud,"W03（01/03 周日 ～ 01/08 周五，38h，周六休）：`mulan-task` 微服务核心与缓存/分布式锁治理
+ContiNew Cloud,10周微服务冲刺,[2027-01-07] [Spring AI] `W5-D4`：终止任务与批量改派按 `id ASC` 固定顺序加锁防死锁；交付 `MediaAss...,TEXT,continew-cloud,"W03（01/03 周日 ～ 01/08 周五，38h，周六休）：`mulan-task` 微服务核心与缓存/分布式锁治理
 时长：四 6h
-任务：`W5-D4`：终止任务与批量改派按 `id ASC` 固定顺序加锁防死锁；交付 `MediaAssetController`（CRUD + 复用 `continew-starter-storage` S3 `/preview-url` 预签名）",N,2027-01-07T09:00:00+0800,2027-01-07T22:00:00+0800,,,3,0
+任务：`W5-D4`：终止任务与批量改派按 `id ASC` 固定顺序加锁防死锁；交付 `MediaAssetController`（CRUD + 复用 `continew-starter-storage` S3 `/preview-url` 预签名） · Spring AI（30 分钟）`continew-ai` / `ChatStore`，并发续聊同一会话，核对 409、落库轮数和预留释放，画出两个短事务",N,2027-01-07T09:00:00+0800,2027-01-07T22:00:00+0800,,,3,0
 ContiNew Cloud,10周微服务冲刺,[2027-01-08] `W3-D4 + W3-D6`：交付 `OrderSortieController#replay` ...,TEXT,continew-cloud,"W03（01/03 周日 ～ 01/08 周五，38h，周六休）：`mulan-task` 微服务核心与缓存/分布式锁治理
 时长：五 6h
 任务：`W3-D4 + W3-D6`：交付 `OrderSortieController#replay` 跨微服务并行聚合（任务指标 + Feign 查遥测/告警 + 媒体/双源误差，带超时降级）；补齐 `mulan-task` 单元测试",N,2027-01-08T09:00:00+0800,2027-01-08T22:00:00+0800,,,3,0
@@ -68,9 +68,9 @@ ContiNew Cloud,10周微服务冲刺,[2027-01-13] `W9-D6`：交付 `DjiCloudContr
 ContiNew Cloud,10周微服务冲刺,[2027-01-14] `W9-D2 + W9-D7`：500 遥控器集中重连压测与 Redis 缓存抗压 + 预留 EMQ...,TEXT,continew-cloud,"W04（01/10 周日 ～ 01/15 周五，38h，周六休）：`mulan-iot` EMQX 实时总线与大疆双向控制
 时长：四 6h
 任务：`W9-D2 + W9-D7`：500 遥控器集中重连压测与 Redis 缓存抗压 + 预留 EMQX `$share` 共享订阅多实例横向扩容开关",N,2027-01-14T09:00:00+0800,2027-01-14T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-01-15] `W8-D7`：落地批量断线 5s 宽限防抖合并写库（Feign 批量更新 `mulan-asset...,TEXT,continew-cloud,"W04（01/10 周日 ～ 01/15 周五，38h，周六休）：`mulan-iot` EMQX 实时总线与大疆双向控制
+ContiNew Cloud,10周微服务冲刺,[2027-01-15] [Spring AI] `W8-D7`：落地批量断线 5s 宽限防抖合并写库（Feign 批量更新 `mulan-asset...,TEXT,continew-cloud,"W04（01/10 周日 ～ 01/15 周五，38h，周六休）：`mulan-iot` EMQX 实时总线与大疆双向控制
 时长：五 6h
-任务：`W8-D7`：落地批量断线 5s 宽限防抖合并写库（Feign 批量更新 `mulan-asset` 在线状态），防止网络抖动刷爆 PG",N,2027-01-15T09:00:00+0800,2027-01-15T22:00:00+0800,,,3,0
+任务：`W8-D7`：落地批量断线 5s 宽限防抖合并写库（Feign 批量更新 `mulan-asset` 在线状态），防止网络抖动刷爆 PG · Spring AI（30 分钟）`continew-ai` / `ChatService`，在流中断开客户端，检查中断后历史、并发槽及下一次续聊",N,2027-01-15T09:00:00+0800,2027-01-15T22:00:00+0800,,,3,0
 ContiNew Cloud,10周微服务冲刺,[2027-01-17] `W10-D1 + W10-D2`：按 `droneCode` 分片保序投递 + `mulan-ai...,TEXT,continew-cloud,"W05（01/17 周日 ～ 01/22 周五，38h，周六休）：遥测削峰全链路、ZLM 流媒体与 Outbox
 时长：日 8h
 任务：`W10-D1 + W10-D2`：按 `droneCode` 分片保序投递 + `mulan-airspace` Feign 批量入库（PG `ON CONFLICT DO NOTHING` 幂等落库）",N,2027-01-17T09:00:00+0800,2027-01-17T22:00:00+0800,,,3,0
@@ -98,15 +98,15 @@ ContiNew Cloud,10周微服务冲刺,[2027-01-25] `W5-D7`：在 `mulan-airspace` 
 ContiNew Cloud,10周微服务冲刺,[2027-01-26] `W7-D1 + W7-D4`：通过 `continew-plugin-schedule`（Snai...,TEXT,continew-cloud,"W06（01/24 周日 ～ 01/29 周五，38h，周六休）：🎯 全部业务代码 100% 封板 + 调度/限流/单测监控
 时长：二 6h
 任务：`W7-D1 + W7-D4`：通过 `continew-plugin-schedule`（Snail Job）落地 2 大定时任务（每日幂等克隆实体工单 + 机巢到点自动起飞）+ `mulan-iot` `@ConditionalOnProperty` 条件装配与零循环依赖校验",N,2027-01-26T09:00:00+0800,2027-01-26T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-01-27] `W12-D1 + W12-D5`：核验 `continew-gateway` Redis 令牌桶限...,TEXT,continew-cloud,"W06（01/24 周日 ～ 01/29 周五，38h，周六休）：🎯 全部业务代码 100% 封板 + 调度/限流/单测监控
+ContiNew Cloud,10周微服务冲刺,[2027-01-27] [Spring AI] `W12-D1 + W12-D5`：核验 `continew-gateway` Redis 令牌桶限...,TEXT,continew-cloud,"W06（01/24 周日 ～ 01/29 周五，38h，周六休）：🎯 全部业务代码 100% 封板 + 调度/限流/单测监控
 时长：三 6h
-任务：`W12-D1 + W12-D5`：核验 `continew-gateway` Redis 令牌桶限流与关键接口 Sentinel 规则 + CosID 统一雪花 ID 策略 → **🎯 业务微服务 100% 代码封板！**",N,2027-01-27T09:00:00+0800,2027-01-27T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-01-28] `W7-D6`：补齐 `mulan-asset`/`mulan-airspace`/`mulan-t...,TEXT,continew-cloud,"W06（01/24 周日 ～ 01/29 周五，38h，周六休）：🎯 全部业务代码 100% 封板 + 调度/限流/单测监控
+任务：`W12-D1 + W12-D5`：核验 `continew-gateway` Redis 令牌桶限流与关键接口 Sentinel 规则 + CosID 统一雪花 ID 策略 → **🎯 业务微服务 100% 代码封板！** · Spring AI（30 分钟）`continew-ai` / `AiLimits`，分别触发个人与租户限额，区分网关限流、并发占用和 Token 日额度",N,2027-01-27T09:00:00+0800,2027-01-27T22:00:00+0800,,,3,0
+ContiNew Cloud,10周微服务冲刺,[2027-01-28] [Spring AI] `W7-D6`：补齐 `mulan-asset`/`mulan-airspace`/`mulan-t...,TEXT,continew-cloud,"W06（01/24 周日 ～ 01/29 周五，38h，周六休）：🎯 全部业务代码 100% 封板 + 调度/限流/单测监控
 时长：四 6h
-任务：`W7-D6`：补齐 `mulan-asset`/`mulan-airspace`/`mulan-task`/`mulan-iot` 全套 JUnit 单元测试，`./mvnw test-compile -Pformat && ./mvnw verify` 四道门禁全绿",N,2027-01-28T09:00:00+0800,2027-01-28T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-01-29] `W7-D7 + W3-D7`：接入 Micrometer 业务与线程池全套监控指标并验证 `Asy...,TEXT,continew-cloud,"W06（01/24 周日 ～ 01/29 周五，38h，周六休）：🎯 全部业务代码 100% 封板 + 调度/限流/单测监控
+任务：`W7-D6`：补齐 `mulan-asset`/`mulan-airspace`/`mulan-task`/`mulan-iot` 全套 JUnit 单元测试，`./mvnw test-compile -Pformat && ./mvnw verify` 四道门禁全绿 · Spring AI（30 分钟）`continew-ai` / `ChatStore`，复验两轮记忆、分页与删除，确认删除不重置当天消费",N,2027-01-28T09:00:00+0800,2027-01-28T22:00:00+0800,,,3,0
+ContiNew Cloud,10周微服务冲刺,[2027-01-29] [Spring AI] `W7-D7 + W3-D7`：接入 Micrometer 业务与线程池全套监控指标并验证 `Asy...,TEXT,continew-cloud,"W06（01/24 周日 ～ 01/29 周五，38h，周六休）：🎯 全部业务代码 100% 封板 + 调度/限流/单测监控
 时长：五 6h
-任务：`W7-D7 + W3-D7`：接入 Micrometer 业务与线程池全套监控指标并验证 `AsyncRemoteLogDao` 批量日志上报 + 敏感密钥脱敏审计",N,2027-01-29T09:00:00+0800,2027-01-29T22:00:00+0800,,,3,0
+任务：`W7-D7 + W3-D7`：接入 Micrometer 业务与线程池全套监控指标并验证 `AsyncRemoteLogDao` 批量日志上报 + 敏感密钥脱敏审计 · Spring AI（30 分钟）`continew-ai` / `ChatStore`，对比模型 usage 与缺失时的估算，核对 used、estimated、reserved",N,2027-01-29T09:00:00+0800,2027-01-29T22:00:00+0800,,,3,0
 ContiNew Cloud,10周微服务冲刺,[2027-01-31] `W4-D4 + W4-D7 + W2-D3`：Arthas `trace` 耗时基线 + 并发临界...,TEXT,continew-cloud,"W07（01/31 周日 ～ 02/04 周四，32h，准备过年）：JVM/SQL 压测调优与微服务高可用封存
 时长：日 8h
 任务：`W4-D4 + W4-D7 + W2-D3`：Arthas `trace` 耗时基线 + 并发临界区 `ReentrantLock` 调优 + 5s 滑窗/会话表堆泄漏审计",N,2027-01-31T09:00:00+0800,2027-01-31T22:00:00+0800,,,3,0
@@ -116,12 +116,12 @@ ContiNew Cloud,10周微服务冲刺,[2027-02-01] `W4-D6 + W4-D3`：`check-point`
 ContiNew Cloud,10周微服务冲刺,[2027-02-02] `W5-D6 + W10-D7`：PG 百万遥测 + 十万告警慢 SQL 调优 + 产出《遥测微批 ...,TEXT,continew-cloud,"W07（01/31 周日 ～ 02/04 周四，32h，准备过年）：JVM/SQL 压测调优与微服务高可用封存
 时长：二 6h
 任务：`W5-D6 + W10-D7`：PG 百万遥测 + 十万告警慢 SQL 调优 + 产出《遥测微批 + Redis Pipeline 量化压测报告》",N,2027-02-02T09:00:00+0800,2027-02-02T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-02-03] `W11-D3 + W11-D5 + W11-D7 + W12-D2 + W14-D1`：配齐 Op...,TEXT,continew-cloud,"W07（01/31 周日 ～ 02/04 周四，32h，准备过年）：JVM/SQL 压测调优与微服务高可用封存
+ContiNew Cloud,10周微服务冲刺,[2027-02-03] [Spring AI] `W11-D3 + W11-D5 + W11-D7 + W12-D2 + W14-D1`：配齐 Op...,TEXT,continew-cloud,"W07（01/31 周日 ～ 02/04 周四，32h，准备过年）：JVM/SQL 压测调优与微服务高可用封存
 时长：三 6h
-任务：`W11-D3 + W11-D5 + W11-D7 + W12-D2 + W14-D1`：配齐 OpenFeign 与外部 HTTP 超时预算 + 禁止非幂等重试防重试风暴 + 外部 AI 熔断降级 + 10s 告警防风暴聚合 + `server.shutdown: graceful` 优雅停机",N,2027-02-03T09:00:00+0800,2027-02-03T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-02-04] `W11-D4`：加固 `continew-gateway` Same-Token 防绕过与安全白名...,TEXT,continew-cloud,"W07（01/31 周日 ～ 02/04 周四，32h，准备过年）：JVM/SQL 压测调优与微服务高可用封存
+任务：`W11-D3 + W11-D5 + W11-D7 + W12-D2 + W14-D1`：配齐 OpenFeign 与外部 HTTP 超时预算 + 禁止非幂等重试防重试风暴 + 外部 AI 超时降级与熔断方案推演 + 10s 告警防风暴聚合 + `server.shutdown: graceful` 优雅停机 · Spring AI（30 分钟）`continew-ai` / `ChatService`，注入慢响应，比较普通 504 和流内 error，数清上游请求次数",N,2027-02-03T09:00:00+0800,2027-02-03T22:00:00+0800,,,3,0
+ContiNew Cloud,10周微服务冲刺,[2027-02-04] [Spring AI] `W11-D4`：加固 `continew-gateway` Same-Token 防绕过与安全白名...,TEXT,continew-cloud,"W07（01/31 周日 ～ 02/04 周四，32h，准备过年）：JVM/SQL 压测调优与微服务高可用封存
 时长：四 6h
-任务：`W11-D4`：加固 `continew-gateway` Same-Token 防绕过与安全白名单、验证 `InnerPathBlockGlobalFilter` 阻断公网 `/inner/**` + 全仓 `./mvnw verify` 回归封存 → **🧨 02/05–02/11 安心过春节！**",N,2027-02-04T09:00:00+0800,2027-02-04T22:00:00+0800,,,3,0
+任务：`W11-D4`：加固 `continew-gateway` Same-Token 防绕过与安全白名单、验证 `InnerPathBlockGlobalFilter` 阻断公网 `/inner/**` + 全仓 `./mvnw verify` 回归封存 → **🧨 02/05–02/11 安心过春节！** · Spring AI（30 分钟）`continew-ai` / `InnerAiAccessController`，验证匿名 401、直连 403、无权限拒绝和授权成功，检查 /inner 路径隔离",N,2027-02-04T09:00:00+0800,2027-02-04T22:00:00+0800,,,3,0
 ContiNew Cloud,10周微服务冲刺,[2027-02-12] 前后端联调（前端对接 `continew-gateway:8000`：资产台账与 PostGIS 空...,TEXT,continew-cloud,"W08（02/12 周五 ～ 02/19 周五，44h，周六 02/13 & 02/20 休）：全栈联调与微服务故障演练
 时长：五 6h
 任务：前后端联调（前端对接 `continew-gateway:8000`：资产台账与 PostGIS 空域绘制/校验/审批 + NextDoc4j 聚合调试）",N,2027-02-12T09:00:00+0800,2027-02-12T22:00:00+0800,,,3,0
@@ -137,12 +137,12 @@ ContiNew Cloud,10周微服务冲刺,[2027-02-16] 微服务治理复盘与 Nacos 
 ContiNew Cloud,10周微服务冲刺,[2027-02-17] `W12-D4 + W13-D2`：产出《ContiNew Cloud 低空平台容量估算表》与《Ou...,TEXT,continew-cloud,"W08（02/12 周五 ～ 02/19 周五，44h，周六 02/13 & 02/20 休）：全栈联调与微服务故障演练
 时长：三 6h
 任务：`W12-D4 + W13-D2`：产出《ContiNew Cloud 低空平台容量估算表》与《Outbox 本地消息表 vs Seata 分布式事务选型取舍》",N,2027-02-17T09:00:00+0800,2027-02-17T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-02-18] `W12-D6 + W12-D7`：4 类微服务故障注入演练（AI 宕机/Redis 闪断/下游 F...,TEXT,continew-cloud,"W08（02/12 周五 ～ 02/19 周五，44h，周六 02/13 & 02/20 休）：全栈联调与微服务故障演练
+ContiNew Cloud,10周微服务冲刺,[2027-02-18] [Spring AI] `W12-D6 + W12-D7`：4 类微服务故障注入演练（AI 宕机/Redis 闪断/下游 F...,TEXT,continew-cloud,"W08（02/12 周五 ～ 02/19 周五，44h，周六 02/13 & 02/20 休）：全栈联调与微服务故障演练
 时长：四 6h
-任务：`W12-D6 + W12-D7`：4 类微服务故障注入演练（AI 宕机/Redis 闪断/下游 Feign 超时/EMQX 重启）+ 《生产排障手册》",N,2027-02-18T09:00:00+0800,2027-02-18T22:00:00+0800,,,3,0
-ContiNew Cloud,10周微服务冲刺,[2027-02-19] `R11`：空库（PostGIS 16 6 库 + Redis + Nacos）闭卷一键重建全链路冒...,TEXT,continew-cloud,"W08（02/12 周五 ～ 02/19 周五，44h，周六 02/13 & 02/20 休）：全栈联调与微服务故障演练
+任务：`W12-D6 + W12-D7`：4 类微服务故障注入演练（AI 宕机/Redis 闪断/下游 Feign 超时/EMQX 重启）+ 《生产排障手册》 · Spring AI（30 分钟）`continew-ai` / `ChatService`，停掉本地模拟模型再恢复，记录失败、额度回收与恢复后的首个成功请求",N,2027-02-18T09:00:00+0800,2027-02-18T22:00:00+0800,,,3,0
+ContiNew Cloud,10周微服务冲刺,[2027-02-19] `R11`：空库（PostGIS 16 7 库 + Redis + Nacos）闭卷一键重建全链路冒...,TEXT,continew-cloud,"W08（02/12 周五 ～ 02/19 周五，44h，周六 02/13 & 02/20 休）：全栈联调与微服务故障演练
 时长：五 6h
-任务：`R11`：空库（PostGIS 16 6 库 + Redis + Nacos）闭卷一键重建全链路冒烟",N,2027-02-19T09:00:00+0800,2027-02-19T22:00:00+0800,,,3,0
+任务：`R11`：空库（PostGIS 16 7 库 + Redis + Nacos）闭卷一键重建全链路冒烟",N,2027-02-19T09:00:00+0800,2027-02-19T22:00:00+0800,,,3,0
 ContiNew Cloud,10周微服务冲刺,[2027-02-21] `W13-D3`：生产凭据环境变量强注入核查 + `./mvnw clean package -T ...,TEXT,continew-cloud,"W09（02/21 周日 ～ 02/28 周日，40h，周六 02/27 休）：容器化微服务部署与正式收官
 时长：日 8h
 任务：`W13-D3`：生产凭据环境变量强注入核查 + `./mvnw clean package -T 4` + 基于 `docker/Dockerfile` 与 `docker/docker-compose.yml` 全套微服务独立部署验证",N,2027-02-21T09:00:00+0800,2027-02-21T22:00:00+0800,,,3,0

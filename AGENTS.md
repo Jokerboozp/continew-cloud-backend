@@ -23,7 +23,7 @@
 - **构建工具**：Maven 3.9+（项目根目录自带 `./mvnw` / `mvnw.cmd`）
 - **核心套件**：Spring Boot `3.5.16` | Spring Cloud `2025.0.1` | Spring Cloud Alibaba `2025.0.0.0`（Nacos Client `3.0.3` / Sentinel `1.8.9`）| Sa-Token `1.45.0` | MyBatis-Plus `3.5.17` | Crane4j `2.10.0` | Redisson `3.52.0` | NextDoc4j `1.4.1`（Gateway `1.2.0`）
 
-## 核心架构与 24 模块拓扑
+## 核心架构与 25 模块拓扑
 
 根 `pom.xml` 通过 `flatten-maven-plugin` 统一解析 `${revision}`，全仓按「公共层 → 契约层 → 网关 / 系统底座 / 业务微服务」自底向上分层：
 
@@ -39,6 +39,7 @@
 | `continew-gateway` | `8000` / `continew-gateway` | 纯 WebFlux 统一入口：Sa-Token Reactor 鉴权、`/inner/**` 公网拦截、TraceId 与 Same-Token 注入、Redis 令牌桶限流、全局 JSON 异常处理、NextDoc4j 聚合文档 |
 | `continew-system` + `continew-plugin/*` | 库模块 | 原 ContiNew Admin 核心域（auth / system）与 4 个插件（open / tenant / schedule / generator） |
 | `continew-server` | `8001` / `continew-system` | 系统底座可执行服务：Nacos 注册、暴露 `/inner/user` / `/inner/dict` / `/inner/tenant` / `/inner/log`、提供 `DataPermissionSessionSyncService` |
+| `continew-modules/continew-ai` | `8015` / `continew-ai` | Spring AI 1.1.8、普通与流式对话、历史和额度（库 `continew_ai`）。由 `RemoteAiAccessApi` 核验身份，先完成鉴权再调用模型。 |
 | `continew-modules/biz-core-service` | `8010` / `biz-core-service` | 干净通用业务微服务模板（独立 PG 库 `continew_biz`、Crane4j 批量用户姓名填充、异步日志） |
 | `continew-modules/mulan-asset` | `mulan-asset` | 木兰低空资源台账微服务（机巢 / 无人机 / 载荷 / 飞手 / 航线 / 地标，库 `mulan_asset`） |
 | `continew-modules/mulan-airspace` | `mulan-airspace` | 木兰空域管理与电子围栏微服务（PostGIS 空间索引与遥测分区，库 `mulan_airspace`） |
@@ -50,7 +51,7 @@
 1. **网关路由与防绕过（Gateway WebFlux + Same-Token 双向校验）**
    - Spring Cloud `2025.0.x` 必须使用新前缀 `spring.cloud.gateway.server.webflux.*`（旧 `spring.cloud.gateway.routes` 会静默失效），并保持 `discovery.locator.enabled: false`。
    - 网关 3 个全局过滤器按顺序执行：`InnerPathBlockGlobalFilter`（最高优先级，直接 403 拦截所有公网 `/inner/**` 请求）→ `TraceIdGlobalFilter`（生成/透传 `X-Trace-Id`）→ `SameTokenGlobalFilter`（清除客户端伪造头并注入合法 `SaSameUtil.getToken()`）。
-   - 下游 Servlet 微服务由 `CloudWebAutoConfiguration` 自动注册 `SaServletFilter` 强制校验 `SaSameUtil.checkCurrentRequestToken()`（可通过 `continew.cloud.web.same-token-enabled` 控制）。所有内部 Feign 接口统一以 `/inner/**` 开头并标注 `@SaIgnore` + `@Hidden`（豁免用户登录拦截，但受 Same-Token 强制保护）。
+   - 下游 Servlet 微服务由 `CloudWebAutoConfiguration` 自动注册 `SaServletFilter` 强制校验 `SaSameUtil.checkCurrentRequestToken()`（可通过 `continew.cloud.web.same-token-enabled` 控制）。内部 Feign 接口统一以 `/inner/**` 开头并标注 `@SaIgnore` + `@Hidden`（豁免用户登录拦截，但受 Same-Token 强制保护）。身份校验接口 `/inner/ai/principal` 是例外，禁止加 `@SaIgnore`。
 
 2. **跨服务上下文透传与防线程池污染**
    - 发起方：`FeignContextInterceptor` 自动注入 `Same-Token`、`X-Tenant-Id`（取 `TenantContextHolder.getTenantId()`）、`Authorization`、`X-Trace-Id`。

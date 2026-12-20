@@ -2,6 +2,9 @@
 SELECT 'CREATE DATABASE continew_system'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'continew_system')\gexec
 
+SELECT 'CREATE DATABASE continew_ai'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'continew_ai')\gexec
+
 SELECT 'CREATE DATABASE continew_biz'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'continew_biz')\gexec
 

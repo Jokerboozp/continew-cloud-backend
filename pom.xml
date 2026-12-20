@@ -46,6 +46,7 @@
         <java.version>17</java.version>
         <maven.compiler.release>17</maven.compiler.release>
         <!-- 微服务套件版本（严格对齐 Spring Boot 3.5.x） -->
+        <spring-ai.version>1.1.8</spring-ai.version>
         <spring-cloud.version>2025.0.1</spring-cloud.version>
         <spring-cloud-alibaba.version>2025.0.0.0</spring-cloud-alibaba.version>
         <nextdoc4j-gateway.version>1.2.0</nextdoc4j-gateway.version>
@@ -76,6 +77,19 @@
                 <scope>import</scope>
             </dependency>
 
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>continew-ai</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
             <!-- 3. NextDoc4j Gateway 聚合文档 -->
             <dependency>
                 <groupId>top.nextdoc4j</groupId>
@@ -87,6 +101,12 @@
             <dependency>
                 <groupId>cn.dev33</groupId>
                 <artifactId>sa-token-reactor-spring-boot3-starter</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-redisson</artifactId>
                 <version>${sa-token.version}</version>
             </dependency>
 

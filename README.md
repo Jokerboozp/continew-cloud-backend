@@ -42,6 +42,7 @@ continew-cloud
 ├── continew-plugin                   # 原 ContiNew Admin 插件集合（open / tenant / schedule / generator）
 ├── continew-server                   # 系统底座启动服务 [8001]（Nacos 注册为 continew-system，暴露 /inner/**）
 ├── continew-modules                  # 独立演进的业务微服务目录
+│   ├── continew-ai                   # Spring AI 对话服务 [8015]（多轮对话、SSE、Token 配额）
 │   ├── biz-core-service              # 业务微服务模板 [8010]（PostgreSQL + Feign + Crane4j + 异步日志）
 │   ├── mulan-asset                   # 木兰低空资源台账服务（机巢 / 无人机 / 载荷 / 飞手 / 航线 / 地标）
 │   ├── mulan-airspace                # 木兰空域与电子围栏服务（PostGIS 空间索引与按月分区遥测）
@@ -59,7 +60,7 @@ cd docker
 docker compose up -d
 ```
 
-PostgreSQL 启动后会自动初始化 `continew_system`（系统底座库）与 `continew_biz`（业务模板库）。如需启用 Nacos 共享配置，可将 `docker/nacos/` 下的 `application-common.yml` 与 `application-db.yml` 导入 Nacos 控制台（`http://127.0.0.1:8080`）。
+PostgreSQL 启动后会自动初始化 `continew_system`（系统底座库）、`continew_biz`（业务模板库）、`continew_ai`（AI 对话库）及四个木兰业务库。如需启用 Nacos 共享配置，可将 `docker/nacos/` 下的 `application-common.yml` 与 `application-db.yml` 导入 Nacos 控制台（`http://127.0.0.1:8080`）。
 
 ### 2. 编译与四道静态门禁校验
 
@@ -76,12 +77,13 @@ mvn compile -Pformat
 1. `continew-server`（系统底座，端口 `8001`，Nacos 服务名 `continew-system`）
 2. `biz-core-service`（业务微服务模板，端口 `8010`，Nacos 服务名 `biz-core-service`）
 3. `continew-gateway`（统一网关入口，端口 `8000`，聚合文档 `http://localhost:8000/doc.html`）
+4. [continew-ai](docs/AI_CHAT.md)（可选，端口 `8015`，通过 `/api/ai/**` 访问，支持本地模拟模型）
 
 ## 配套文档与学习计划
 
 - 配套前端仓库：[continew-cloud-front](https://github.com/Jokerboozp/continew-cloud-front)
 - [AGENTS.md](AGENTS.md)：AI 编程规范与架构红线
-- [10 周微服务实战冲刺计划](docs/CONTINEW_CLOUD_10WEEK_SPRINT_PLAN.md)（含 [滴答清单 CSV](docs/dida365_continew_cloud_10week_plan.csv) 与 [纯文本日程](docs/study_plan_continew_cloud_10week_plain.txt)）
+- [10 周微服务实战冲刺计划](docs/CONTINEW_CLOUD_10WEEK_SPRINT_PLAN.md)（含 [滴答清单 CSV](docs/dida365_continew_cloud_10week_plan.csv) 与 [按周任务清单（无固定日期）](docs/study_plan_continew_cloud_10week_plain.txt)）
 
 ## 许可证
 

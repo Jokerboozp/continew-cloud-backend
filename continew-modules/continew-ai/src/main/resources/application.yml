@@ -1,0 +1,77 @@
+server:
+  port: ${SERVER_PORT:8015}
+  shutdown: graceful
+
+spring:
+  application:
+    name: continew-ai
+  cloud:
+    nacos:
+      server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+      username: ${NACOS_USER:}
+      password: ${NACOS_PWD:}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:public}
+      config:
+        namespace: ${NACOS_NAMESPACE:public}
+    openfeign:
+      client:
+        config:
+          remoteAiAccess:
+            connectTimeout: 2000
+            readTimeout: 4000
+  config:
+    import:
+      - optional:nacos:application-db.yml
+      - optional:nacos:continew-ai.yml
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${AI_DB_NAME:continew_ai}
+    username: ${DB_USER:postgres}
+    password: ${DB_PWD}
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+  # 使用 JDK 客户端，避免 Apache HttpClient 对 503 的传输层重试。
+  http:
+    client:
+      factory: jdk
+      connect-timeout: 3s
+      read-timeout: 125s
+      redirects: dont-follow
+  mvc:
+    async:
+      request-timeout: 145s
+  ai:
+    retry:
+      max-attempts: 1
+    model:
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${AI_API_KEY}
+      base-url: ${AI_BASE_URL}
+      chat:
+        completions-path: ${AI_CHAT_PATH:/v1/chat/completions}
+        options:
+          model: ${continew.ai.model}
+          max-tokens: ${continew.ai.max-output}
+          stream-usage: ${AI_STREAM_USAGE:true}
+
+continew:
+  ai:
+    model: ${AI_MODEL}
+    max-output: ${AI_MAX_OUTPUT:1024}
+    history-turns: ${AI_HISTORY_TURNS:6}
+    user-daily: ${AI_USER_DAILY:50000}
+    tenant-daily: ${AI_TENANT_DAILY:500000}
+    user-concurrency: ${AI_USER_CONCURRENCY:2}
+    tenant-concurrency: ${AI_TENANT_CONCURRENCY:10}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:60}
+
+# 上游错误可能包含请求片段，不将原始响应体写入日志。
+logging:
+  level:
+    org.springframework.ai.retry.autoconfigure.SpringAiRetryAutoConfiguration: ERROR

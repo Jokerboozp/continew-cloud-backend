@@ -1,75 +1,149 @@
-ContiNew Cloud（Spring Cloud Alibaba + PostgreSQL）10 周实战日程总览（2026-12-20 ~ 2027-02-28）
-========================================================================
+ContiNew Cloud × backend-lab｜10 周实战任务清单
 
+9 个实战周，另有 1 个休整周，可自行安排。全程参考投入 344 小时。
+周内自由拆分、合并或调序，有依赖的任务先做前置部分。完成一项就打勾，通过本周验收后进入下一周。
+W01～W09 表示项目周次。括号里的 W2-D1、R1 等是 backend-lab 课号，用来查题。
+Spring AI 共 12 项实验，每项约 30 分钟，已计入本周工时。联调指南见两仓的 docs/AI_CHAT.md。
 
-【W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池】
-- 2026-12-20 (日 8h): `R1 + W2-D1 + W11-D1/D2`：启动 `docker/docker-compose.yml`（PostGIS 16 + Redis 7.4 + Nacos 3.0.3），依次拉起 `continew-server`(8001)、`continew-gateway`(8000) 与 `biz-core-service`(8010)，验证 Nacos 注册/配置热更新与 `/doc.html` 聚合文档；在 `mulan-iot` 落地 `TelemetryIngestPipeline` `volatile` 停机开关 + `LongAdder` 计数器
-- 2026-12-21 (一 6h): `W13-D1`：梳理 `continew-cloud` 24 模块边界与 6 个 PostgreSQL 独立库；完善 `continew-api-mulan` OpenFeign 契约与 `MulanEventTopics` 主题，验证 `continew-gateway` 路由（`/api/mulan/**`）与 `InnerPathBlockGlobalFilter` 拦截公网 `/inner/**`
-- 2026-12-22 (二 6h): `W2-D4 + W2-D5`：精读 `CloudContextFilter`（`X-Tenant-Id` / `X-Trace-Id` 恢复与 `finally` 清理）和 `FeignContextInterceptor`；完善 `mulan-asset` 无人机/机巢/载荷台账与 `/inner/mulan/asset/**` 内部接口；在 `mulan-iot` 实现设备 SN 并发索引与匿名回调上下文隔离
-- 2026-12-23 (三 6h): `W2-D6`：在 `mulan-iot` 实现 `DroneSessionRegistry`（`open`/`heartbeat`/`close`/`evictExpired`，连接代次防旧断线覆盖新连接）+ 并发单测
-- 2026-12-24 (四 6h): `W3-D1/D2/D3`：配置 4 大隔离执行器（`mulanTelemetryQueue`、`zlmMediaArchiveExecutor`、`djiExternalApiExecutor`、`reportGenerateExecutor`）及外部 API `Semaphore` 并发限制
-- 2026-12-25 (五 6h): `W3-D5`：完善 `mulan-task` `OrderSortieController`（CRUD + `/rc/prepare`）+ `@PreDestroy` 遥测管线停机刷盘，全仓 `./mvnw verify -T 4` 四道门禁绿灯
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W01  微服务底座、资产台账与设备会话  ｜  参考 38 小时
 
-【W02（12/27 周日 ～ 01/01 周五，38h，周六休）：`mulan-airspace` 微服务 100% 完工与全链路 TraceId】
-- 2026-12-27 (日 8h): `W5-D1`：完善 `mulan-airspace` PostGIS 空间查询与 `AirspaceZoneController`（CRUD + `/viewport` GIST + `/check-point` AGL/ASL + `/check-geometry`）
-- 2026-12-28 (一 6h): `W5-D2 + W5-D5`：落地 `FlightTelemetryController` 3 大分区查询（`/sortie/{id}`、`/order/{id}`、`/drone/{code}/recent`）+ 游标深分页 + `EXPLAIN ANALYZE` 验证 PG 分区裁剪
-- 2026-12-29 (二 6h): `W5-D3`：落地 `AirspaceApprovalController`（CRUD + `approve`/`reject`/`revoke` 乐观条件更新 + `/task/{taskId}/status`）及供 `mulan-task` 调用的 `/inner/mulan/airspace/**` Feign 审批校验端点
-- 2026-12-30 (三 6h): `W7-D2`：落地 `AirspaceAlarmController`（CRUD + `/handle` 先落库后推）+ `AirspaceZoneController` `afterCommit` 异步通过 Feign 通知 `mulan-iot` 同步大疆与 `POST /{id}/sync-dji`
-- 2026-12-31 (四 6h): `W7-D3`：在 `mulan-iot` 编写 `@DeviceCommandAudit` AOP 切面自动落库 `mulan_device_command_log`；补齐 `mulan-airspace` 核心 Service 单元测试
-- 2027-01-01 (五 6h): `W7-D5 + W11-D6`：贯通 `X-Trace-Id` 跨 `TraceIdGlobalFilter` → `FeignContextInterceptor` → `CloudContextFilter` → 异步线程池/MQTT 回调的透传与 MDC 清理，全仓 `./mvnw verify` 绿灯
+项目任务
+[ ] （R1、W2-D1、W11-D1、W11-D2）启动 docker/docker-compose.yml（PostgreSQL 16 / PostGIS、Redis 7.4 和 Nacos 3.0.3），依次拉起 continew-server(8001)、continew-gateway(8000) 与 biz-core-service(8010)，验证 Nacos 注册/配置热更新与 /doc.html 聚合文档。为 mulan-iot 的 TelemetryIngestPipeline 加入 volatile 停机开关和 LongAdder 计数器。
+[ ] （W13-D1）梳理 continew-cloud 25 模块边界与 7 个 PostgreSQL 独立库。完善 continew-api-mulan OpenFeign 契约与 MulanEventTopics 主题，验证 continew-gateway 路由（/api/mulan/**）与 InnerPathBlockGlobalFilter 拦截公网 /inner/**。
+[ ] （W2-D4、W2-D5）精读 CloudContextFilter（X-Tenant-Id / X-Trace-Id 恢复与 finally 清理）和 FeignContextInterceptor。完善 mulan-asset 无人机/机巢/载荷台账与 /inner/mulan/asset/** 内部接口。在 mulan-iot 实现设备 SN 并发索引与匿名回调上下文隔离。
+[ ] （W2-D6）在 mulan-iot 实现 DroneSessionRegistry（open/heartbeat/close/evictExpired，连接代次防旧断线覆盖新连接），补齐并发单测。
+[ ] （W3-D1、W3-D2、W3-D3）配置四个隔离执行器（mulanTelemetryQueue、zlmMediaArchiveExecutor、djiExternalApiExecutor、reportGenerateExecutor）及外部 API Semaphore 并发限制。
+[ ] （W3-D5）完善 mulan-task OrderSortieController（CRUD，/rc/prepare），用 @PreDestroy 验证 遥测管线停机刷盘，运行 ./mvnw verify -T 4 检查四道门禁。
 
-【W03（01/03 周日 ～ 01/08 周五，38h，周六休）：`mulan-task` 微服务核心与缓存/分布式锁治理】
-- 2027-01-03 (日 8h): `W6-D1 + W6-D2`：封装 Redis 300 点环/快照 KV/超时 ZSet；在 `mulan-iot` 落地 `RcCredentialController`（CRUD + `/activate` + 短 TTL 空值防穿透）
-- 2027-01-04 (一 6h): `W6-D6`：接入 `continew-common-web` 的 `@Idempotent` 防重注解；交付 `TaskController` 全套端点（CRUD + `scene_ext` 策略校验 + `publish`/`pause`/`resume`/`terminate`/`execution-dates`）
-- 2027-01-05 (二 6h): `W6-D4`：交付 `OrderController` 全套端点（CRUD + `dispatch`/`start`/`complete`/`cancel` + `@DistributedLock` 按无人机/机巢起飞互斥锁 + OpenFeign 强校验 `mulan-airspace` 审批状态）
-- 2027-01-06 (三 6h): `W6-D7`：禁飞区 Caffeine + Redis Pub/Sub 二级缓存失效广播 + 遥测快照 Redis Lua 按 `sample_time_ms`/`rev` 单调递增防乱序覆盖；验证 `RedisDictContainer` 与 `RemoteUserNameContainer` 零 N+1
-- 2027-01-07 (四 6h): `W5-D4`：终止任务与批量改派按 `id ASC` 固定顺序加锁防死锁；交付 `MediaAssetController`（CRUD + 复用 `continew-starter-storage` S3 `/preview-url` 预签名）
-- 2027-01-08 (五 6h): `W3-D4 + W3-D6`：交付 `OrderSortieController#replay` 跨微服务并行聚合（任务指标 + Feign 查遥测/告警 + 媒体/双源误差，带超时降级）；补齐 `mulan-task` 单元测试
+Spring AI 实验 · continew-ai
+[ ] （R1、W11-D1、W11-D2）AiApplication  启动服务并核对 8015、Nacos 与独立库，记录配置来源，不抄密钥。
+[ ] （W13-D1）ChatController  画出 Gateway → AI → 系统鉴权与模型两条路径，发一次普通对话。
+[ ] （W2-D5）RemoteAiAccessApi  换用户和租户读取同一个会话，分别记录拒绝结果和模型调用次数。
 
-【W04（01/10 周日 ～ 01/15 周五，38h，周六休）：`mulan-iot` EMQX 实时总线与大疆双向控制】
-- 2027-01-10 (日 8h): `W9-D1 + W9-D3`：实现 EMQX 长连接异步发布器、`RealtimeController#grant`（10 分钟短期凭证）及 `EmqxWebhookController` `/authn` & `/authz`（fail-closed）
-- 2027-01-11 (一 6h): `W9-D4`：实现大疆源头 EMQX 只读订阅（Redisson Active Leader + 自动重订阅）+ `RealtimeController` `/snapshot` & `/gap-fill`
-- 2027-01-12 (二 6h): `W9-D5`：实现设备轻量状态影子与回执匹配引擎（拦截错设备与终态迟到回执，更新 `mulan_device_command_log`）
-- 2027-01-13 (三 6h): `W9-D6`：交付 `DjiCloudController` 核心端点（`/isv-auth/webhook`、`/devices/sync`、`/control/flight`、`/control/payload`、`/maintain/dock-cmd`）及 `continew-api-mulan` Feign 契约
-- 2027-01-14 (四 6h): `W9-D2 + W9-D7`：500 遥控器集中重连压测与 Redis 缓存抗压 + 预留 EMQX `$share` 共享订阅多实例横向扩容开关
-- 2027-01-15 (五 6h): `W8-D7`：落地批量断线 5s 宽限防抖合并写库（Feign 批量更新 `mulan-asset` 在线状态），防止网络抖动刷爆 PG
+本周验收  能从网关发起对话并说明鉴权路径。能用并发测试证明旧连接断开不会清掉新会话。
 
-【W05（01/17 周日 ～ 01/22 周五，38h，周六休）：遥测削峰全链路、ZLM 流媒体与 Outbox】
-- 2027-01-17 (日 8h): `W10-D1 + W10-D2`：按 `droneCode` 分片保序投递 + `mulan-airspace` Feign 批量入库（PG `ON CONFLICT DO NOTHING` 幂等落库）
-- 2027-01-18 (一 6h): `W10-D4 + W6-D3`：离地门禁 + 1s/200 条微批刷盘 + 毒丸死信隔离 + Redisson `RBatch` Pipeline 批量写快照与 300 点环
-- 2027-01-19 (二 6h): `W10-D5`：落地 5 秒滑窗双源插值比对（定时驱逐、Feign 回写 `reconcile_summary_json`）+ 热路径与历史写库队列隔离
-- 2027-01-20 (三 6h): `W10-D6`：串通遥测闯入禁飞区实时落库告警推 EMQX + Feign 回写架次指标 + `A:3,B:3,A:3,A:1` 全链路重启对账
-- 2027-01-21 (四 6h): `W12-D3`：交付 `ZlmWebhookController` 全套 3 Hook（`/on-publish`、`/on-stream-changed`、`/on-record-mp4` 流式转存 S3）+ 新增 `mulan_outbox_event` 本地消息表补偿（对齐 `MulanEventTopics`）
-- 2027-01-22 (五 6h): `mulan-task` 收口：交付 `InspectionAlarmController`（CRUD + `/handle` + `/stats`）与 `TaskReportController`（CRUD + `/generate` 异步上传 S3）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W02  空域审批、遥测查询与全链路追踪  ｜  参考 38 小时
 
-【W06（01/24 周日 ～ 01/29 周五，38h，周六休）：🎯 全部业务代码 100% 封板 + 调度/限流/单测监控】
-- 2027-01-24 (日 8h): `W14-D2`：交付 `RcCredentialController#telemetry/batch`（弱网补传）+ `DjiCloudController` 全部剩余端点（KMZ 上传、HMS、OTA 强校验无在飞架次、日志、正射建图）
-- 2027-01-25 (一 6h): `W5-D7`：在 `mulan-airspace` 实现定时任务：每月提前自动建未来 2 个月 `mulan_flight_telemetry_yyyy_MM` PG 分区 + 超期冷分区 `DETACH` 归档清理
-- 2027-01-26 (二 6h): `W7-D1 + W7-D4`：通过 `continew-plugin-schedule`（Snail Job）落地 2 大定时任务（每日幂等克隆实体工单 + 机巢到点自动起飞）+ `mulan-iot` `@ConditionalOnProperty` 条件装配与零循环依赖校验
-- 2027-01-27 (三 6h): `W12-D1 + W12-D5`：核验 `continew-gateway` Redis 令牌桶限流与关键接口 Sentinel 规则 + CosID 统一雪花 ID 策略 → **🎯 业务微服务 100% 代码封板！**
-- 2027-01-28 (四 6h): `W7-D6`：补齐 `mulan-asset`/`mulan-airspace`/`mulan-task`/`mulan-iot` 全套 JUnit 单元测试，`./mvnw test-compile -Pformat && ./mvnw verify` 四道门禁全绿
-- 2027-01-29 (五 6h): `W7-D7 + W3-D7`：接入 Micrometer 业务与线程池全套监控指标并验证 `AsyncRemoteLogDao` 批量日志上报 + 敏感密钥脱敏审计
+项目任务
+[ ] （W5-D1）完善 mulan-airspace PostGIS 空间查询与 AirspaceZoneController（CRUD，/viewport GiST，/check-point AGL/ASL，/check-geometry）。
+[ ] （W5-D2、W5-D5）落地 FlightTelemetryController 三类分区查询（/sortie/{id}、/order/{id}、/drone/{code}/recent）和游标深分页，用 EXPLAIN ANALYZE 验证 PG 分区裁剪。
+[ ] （W5-D3）落地 AirspaceApprovalController（CRUD，approve/reject/revoke 乐观条件更新，/task/{taskId}/status）及供 mulan-task 调用的 /inner/mulan/airspace/** Feign 审批校验端点。
+[ ] （W7-D2）落地 AirspaceAlarmController（CRUD，/handle 先落库后推）。让 AirspaceZoneController 在 afterCommit 后通过 Feign 异步通知 mulan-iot 同步大疆，并支持 POST /{id}/sync-dji。
+[ ] （W7-D3）在 mulan-iot 编写 @DeviceCommandAudit AOP 切面自动落库 mulan_device_command_log。补齐 mulan-airspace 核心 Service 单元测试。
+[ ] （W7-D5、W11-D6）验证 X-Trace-Id 在 TraceIdGlobalFilter → FeignContextInterceptor → CloudContextFilter → 异步线程池/MQTT 回调的透传与 MDC 清理，运行 ./mvnw verify 并确认通过。
 
-【W07（01/31 周日 ～ 02/04 周四，32h，准备过年）：JVM/SQL 压测调优与微服务高可用封存】
-- 2027-01-31 (日 8h): `W4-D4 + W4-D7 + W2-D3`：Arthas `trace` 耗时基线 + 并发临界区 `ReentrantLock` 调优 + 5s 滑窗/会话表堆泄漏审计
-- 2027-02-01 (一 6h): `W4-D6 + W4-D3`：`check-point` CPU 火焰图优化（JTS `PreparedGeometry` 缓存）+ G1 vs ZGC 遥测推送停顿对比
-- 2027-02-02 (二 6h): `W5-D6 + W10-D7`：PG 百万遥测 + 十万告警慢 SQL 调优 + 产出《遥测微批 + Redis Pipeline 量化压测报告》
-- 2027-02-03 (三 6h): `W11-D3 + W11-D5 + W11-D7 + W12-D2 + W14-D1`：配齐 OpenFeign 与外部 HTTP 超时预算 + 禁止非幂等重试防重试风暴 + 外部 AI 熔断降级 + 10s 告警防风暴聚合 + `server.shutdown: graceful` 优雅停机
-- 2027-02-04 (四 6h): `W11-D4`：加固 `continew-gateway` Same-Token 防绕过与安全白名单、验证 `InnerPathBlockGlobalFilter` 阻断公网 `/inner/**` + 全仓 `./mvnw verify` 回归封存 → **🧨 02/05–02/11 安心过春节！**
+Spring AI 实验 · continew-ai
+[ ] （W7-D5、W11-D6）ChatService  用 curl -N 观察 start、delta、done，核对 Feign 的 TraceId，比较首字与总耗时。
 
-【W08（02/12 周五 ～ 02/19 周五，44h，周六 02/13 & 02/20 休）：全栈联调与微服务故障演练】
-- 2027-02-12 (五 6h): 前后端联调（前端对接 `continew-gateway:8000`：资产台账与 PostGIS 空域绘制/校验/审批 + NextDoc4j 聚合调试）
-- 2027-02-14 (日 8h): 前后端联调（EMQX 实时大屏轨迹、`/gap-fill` 补帧与实时禁飞告警）
-- 2027-02-15 (一 6h): 前后端联调（任务起飞、ZLM 推流录像、控机回执、过程回放 `replay` 与巡检报告）
-- 2027-02-16 (二 6h): 微服务治理复盘与 Nacos 3.0.3 多命名空间配置隔离审查（`dev`/`prod` 配置外置与动态刷新实测）
-- 2027-02-17 (三 6h): `W12-D4 + W13-D2`：产出《ContiNew Cloud 低空平台容量估算表》与《Outbox 本地消息表 vs Seata 分布式事务选型取舍》
-- 2027-02-18 (四 6h): `W12-D6 + W12-D7`：4 类微服务故障注入演练（AI 宕机/Redis 闪断/下游 Feign 超时/EMQX 重启）+ 《生产排障手册》
-- 2027-02-19 (五 6h): `R11`：空库（PostGIS 16 6 库 + Redis + Nacos）闭卷一键重建全链路冒烟
+本周验收  演示围栏校验、审批和告警处理。用执行计划证明分区裁剪，用同一个 TraceId 串起请求和异步日志。
 
-【W09（02/21 周日 ～ 02/28 周日，40h，周六 02/27 休）：容器化微服务部署与正式收官】
-- 2027-02-21 (日 8h): `W13-D3`：生产凭据环境变量强注入核查 + `./mvnw clean package -T 4` + 基于 `docker/Dockerfile` 与 `docker/docker-compose.yml` 全套微服务独立部署验证
-- 2027-02-22 (一 6h): `W13-D4/D5/D7`：《ContiNew Cloud 微服务架构设计与 5 大技术取舍终稿》
-- 2027-02-24 (三 6h): `W14-D3 + W14-D4`：打包压测/火焰图/SQL 证据 + 提炼 4 条量化 STAR 简历亮点
-- 2027-02-25 (四 6h): `W14-D5 + W14-D6 (R13)`：3 分钟介绍 + 15 分钟微服务架构白板 + 30 分钟深度模拟面试
-- 2027-02-26 (五 6h): `W14-D7`：全仓门禁终检（`./mvnw verify` + GitHub Actions CI 全绿）与文档清扫
-- 2027-02-28 (日 8h): 🎯 **正式收官**：核对全部微服务接口与实测证据，打 `v1.0.0` Tag 并推送到 GitHub！
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W03  任务、工单、缓存与并发控制  ｜  参考 38 小时
+
+项目任务
+[ ] （W6-D1、W6-D2）封装 Redis 300 点环/快照 KV/超时 ZSet。在 mulan-iot 落地 RcCredentialController（CRUD，/activate，短 TTL 空值防穿透）。
+[ ] （W6-D6）接入 continew-common-web 的 @Idempotent 防重注解。交付 TaskController 全套端点（CRUD，scene_ext 策略校验，publish/pause/resume/terminate/execution-dates）。
+[ ] （W6-D4）交付 OrderController 全套端点（CRUD，dispatch/start/complete/cancel，@DistributedLock 按无人机/机巢起飞互斥锁，OpenFeign 强校验 mulan-airspace 审批状态）。
+[ ] （W6-D7）用 Caffeine 和 Redis Pub/Sub 实现禁飞区二级缓存失效广播。用 Redis Lua 按 sample_time_ms 和 rev 拒绝乱序快照。验证 RedisDictContainer 与 RemoteUserNameContainer 零 N+1。
+[ ] （W5-D4）终止任务与批量改派按 id ASC 固定顺序加锁防死锁。交付 MediaAssetController（CRUD，复用 continew-starter-storage S3 /preview-url 预签名）。
+[ ] （W3-D4、W3-D6）交付 OrderSortieController#replay 跨微服务并行聚合（任务指标，Feign 查遥测/告警，媒体/双源误差，带超时降级）。补齐 mulan-task 单元测试。
+
+Spring AI 实验 · continew-ai
+[ ] （W5-D4）ChatStore  并发续聊同一会话，核对 409、落库轮数和预留释放，画出两个短事务。
+
+本周验收  演示从发布任务到回放架次的完整流程。验证同一设备不会重复起飞，乱序消息不会覆盖新快照。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W04  EMQX 实时通信与大疆设备控制  ｜  参考 38 小时
+
+项目任务
+[ ] （W9-D1、W9-D3）实现 EMQX 长连接异步发布器、RealtimeController#grant（10 分钟短期凭证）及 EmqxWebhookController /authn & /authz（fail-closed）。
+[ ] （W9-D4）实现大疆源头 EMQX 只读订阅（Redisson Active Leader，自动重订阅），实现 RealtimeController /snapshot & /gap-fill。
+[ ] （W9-D5）实现设备轻量状态影子与回执匹配引擎（拦截错设备与终态迟到回执，更新 mulan_device_command_log）。
+[ ] （W9-D6）交付 DjiCloudController 核心端点（/isv-auth/webhook、/devices/sync、/control/flight、/control/payload、/maintain/dock-cmd）及 continew-api-mulan Feign 契约。
+[ ] （W9-D2、W9-D7）模拟 500 个遥控器集中重连，记录 Redis 压力，预留 EMQX $share 共享订阅多实例横向扩容开关。
+[ ] （W8-D7）落地批量断线 5s 宽限防抖合并写库（Feign 批量更新 mulan-asset 在线状态），降低网络抖动造成的数据库写入压力。
+
+Spring AI 实验 · continew-ai
+[ ] （W8-D7）ChatService  在流中断开客户端，检查中断后历史、并发槽及下一次续聊。
+
+本周验收  跑通鉴权、订阅、指令和回执。用重连压测记录说明断线合并与补帧是否生效。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W05  遥测削峰、流媒体与消息补偿  ｜  参考 38 小时
+
+项目任务
+[ ] （W10-D1、W10-D2）按 droneCode 分片保序投递，mulan-airspace Feign 批量入库（PG ON CONFLICT DO NOTHING 幂等落库）。
+[ ] （W10-D4、W6-D3）实现离地门禁、1 秒或 200 条触发的微批刷盘和毒丸消息死信隔离，用 Redisson RBatch Pipeline 批量写快照与 300 点环。
+[ ] （W10-D5）落地 5 秒滑窗双源插值比对（定时驱逐、Feign 回写 reconcile_summary_json），隔离实时处理和历史写库队列。
+[ ] （W10-D6）串联遥测闯入禁飞区实时落库告警推 EMQX，Feign 回写架次指标，A:3,B:3,A:3,A:1 全链路重启对账。
+[ ] （W12-D3）交付 ZlmWebhookController 的三个回调（/on-publish、/on-stream-changed、/on-record-mp4 流式转存 S3），新增 mulan_outbox_event 本地消息表补偿（对齐 MulanEventTopics）。
+[ ] 在 mulan-task 交付 InspectionAlarmController（CRUD，/handle，/stats）与 TaskReportController（CRUD，/generate 异步上传 S3）。
+
+本周验收  用重启前后的对账结果验证遥测幂等。演示从告警到录像归档、报告生成的链路。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W06  业务功能收尾、调度、限流与监控  ｜  参考 38 小时
+
+项目任务
+[ ] （W14-D2）交付 RcCredentialController#telemetry/batch（弱网补传）和 DjiCloudController 全部剩余端点（KMZ 上传、HMS、OTA 强校验无在飞架次、日志、正射建图）。
+[ ] （W5-D7）在 mulan-airspace 实现定时任务，每月提前自动建未来 2 个月 mulan_flight_telemetry_yyyy_MM PG 分区，超期冷分区 DETACH 归档清理。
+[ ] （W7-D1、W7-D4）通过 continew-plugin-schedule（Snail Job）实现两个定时任务（每日幂等克隆实体工单，机巢到点自动起飞），验证 mulan-iot 的 @ConditionalOnProperty 条件装配且无循环依赖。
+[ ] （W12-D1、W12-D5）核验 continew-gateway Redis 令牌桶限流与关键接口 Sentinel 规则，CosID 统一雪花 ID 策略。
+[ ] （W7-D6）补齐 mulan-asset/mulan-airspace/mulan-task/mulan-iot 全套 JUnit 单元测试，./mvnw test-compile -Pformat && ./mvnw verify 四道门禁全绿。
+[ ] （W7-D7、W3-D7）接入 Micrometer 业务与线程池全套监控指标并验证 AsyncRemoteLogDao 批量日志上报，敏感密钥脱敏审计。
+
+Spring AI 实验 · continew-ai
+[ ] （W12-D1）AiLimits  分别触发个人与租户限额，区分网关限流、并发占用和 Token 日额度。
+[ ] （W7-D6）ChatStore  复验两轮记忆、分页与删除，确认删除不重置当天消费。
+[ ] （W7-D7）ChatStore  对比模型 usage 与缺失时的估算，核对 used、estimated、reserved。
+
+本周验收  四个业务服务通过测试和构建检查。能从指标和用量记录区分网关限流、并发上限与日额度。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W07  性能调优与服务故障处理  ｜  参考 32 小时
+
+项目任务
+[ ] （W4-D4、W4-D7、W2-D3）Arthas trace 耗时基线，并发临界区 ReentrantLock 调优，5s 滑窗/会话表堆泄漏审计。
+[ ] （W4-D6、W4-D3）check-point CPU 火焰图优化（JTS PreparedGeometry 缓存），对比 G1 和 ZGC 的遥测推送停顿。
+[ ] （W5-D6、W10-D7）针对 PostgreSQL 百万条遥测和十万条告警优化慢 SQL，交付《遥测微批与 Redis Pipeline 量化压测报告》。
+[ ] （W11-D3、W11-D5、W11-D7、W12-D2、W14-D1）配齐 OpenFeign 与外部 HTTP 超时预算，禁止非幂等重试防重试风暴，外部 AI 超时降级与熔断方案推演，10s 告警防风暴聚合，server.shutdown: graceful 优雅停机。
+[ ] （W11-D4）加固 continew-gateway Same-Token 防绕过与安全白名单、验证 InnerPathBlockGlobalFilter 阻断公网 /inner/**，运行 ./mvnw verify 做全仓回归。
+
+Spring AI 实验 · continew-ai
+[ ] （W11-D3、W11-D7、W12-D2）ChatService  注入慢响应，比较普通 504 和流内 error，数清上游请求次数。
+[ ] （W11-D4）InnerAiAccessController  验证匿名 401、直连 403、无权限拒绝和授权成功，检查 /inner 路径隔离。
+
+本周验收  交付可复查的压测对比，复现超时、越权和优雅停机场景，核对实际请求次数。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W08  前后端联调、故障演练与环境重建  ｜  参考 44 小时
+
+项目任务
+[ ] 前后端联调（对接 continew-gateway:8000，资产台账与 PostGIS 空域绘制/校验/审批，NextDoc4j 聚合调试）。
+[ ] 前后端联调（EMQX 实时大屏轨迹、/gap-fill 补帧与实时禁飞告警）。
+[ ] 前后端联调（任务起飞、ZLM 推流录像、控机回执、过程回放 replay 与巡检报告）。
+[ ] 微服务治理复盘与 Nacos 3.0.3 多命名空间配置隔离审查（dev/prod 配置外置与动态刷新实测）。
+[ ] （W12-D4、W13-D2）产出《ContiNew Cloud 低空平台容量估算表》与《Outbox 本地消息表 vs Seata 分布式事务选型取舍》。
+[ ] （W12-D6、W12-D7）演练四类微服务故障（AI 宕机/Redis 闪断/下游 Feign 超时/EMQX 重启），编写《生产排障手册》。
+[ ] （R11）空库（PostgreSQL 16 的 7 个库、PostGIS、Redis 和 Nacos）闭卷一键重建全链路冒烟。
+
+Spring AI 实验 · continew-ai
+[ ] （W12-D6、W12-D7）ChatService  停掉本地模拟模型再恢复，记录失败、额度回收与恢复后的首个成功请求。
+
+本周验收  在空环境重建后跑通核心业务，按排障手册复现四类故障并验证恢复。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+W09  容器部署、架构答辩与版本发布  ｜  参考 40 小时
+
+项目任务
+[ ] （W13-D3）核查生产凭据由环境变量注入。运行 ./mvnw clean package -T 4，用 docker/Dockerfile 与 docker/docker-compose.yml 验证各微服务独立部署。
+[ ] （W13-D4、W13-D5、W13-D7）完成《ContiNew Cloud 微服务架构设计与五大技术取舍》终稿。
+[ ] （W14-D3、W14-D4）打包压测/火焰图/SQL 证据，提炼 4 条量化 STAR 简历亮点。
+[ ] （W14-D5、W14-D6、R13）完成 3 分钟项目介绍、15 分钟架构白板讲解和 30 分钟深度模拟面试。
+[ ] （W14-D7）运行 ./mvnw verify 并核对 GitHub Actions CI 结果，清理过期文档。
+[ ] 核对全部微服务接口与实测证据，创建 v1.0.0 标签 并推送到 GitHub。
+
+本周验收  能独立部署、演示、解释关键取舍，并把每条量化结论对应到实测证据。核对发布版本和 CI 结果。

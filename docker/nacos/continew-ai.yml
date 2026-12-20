@@ -1,0 +1,11 @@
+# Data ID: continew-ai.yml (DEFAULT_GROUP)
+continew:
+  ai:
+    model: ${AI_MODEL}
+    max-output: ${AI_MAX_OUTPUT:1024}
+    history-turns: ${AI_HISTORY_TURNS:6}
+    user-daily: ${AI_USER_DAILY:50000}
+    tenant-daily: ${AI_TENANT_DAILY:500000}
+    user-concurrency: ${AI_USER_CONCURRENCY:2}
+    tenant-concurrency: ${AI_TENANT_CONCURRENCY:10}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:60}
