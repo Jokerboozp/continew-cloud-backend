@@ -77,13 +77,13 @@ mvn compile -Pformat
 1. `continew-server`（系统底座，端口 `8001`，Nacos 服务名 `continew-system`）
 2. `biz-core-service`（业务微服务模板，端口 `8010`，Nacos 服务名 `biz-core-service`）
 3. `continew-gateway`（统一网关入口，端口 `8000`，聚合文档 `http://localhost:8000/doc.html`）
-4. [continew-ai](docs/AI_CHAT.md)（可选，端口 `8015`，通过 `/api/ai/**` 访问，支持本地模拟模型）
+4. [continew-ai](docs/AI联调指南.md)（可选，端口 `8015`，通过 `/api/ai/**` 访问，支持本地模拟模型）
 
 ## 配套文档与学习计划
 
 - 配套前端仓库：[continew-cloud-front](https://github.com/Jokerboozp/continew-cloud-front)
 - [AGENTS.md](AGENTS.md)：AI 编程规范与架构红线
-- [10 周微服务实战冲刺计划](docs/CONTINEW_CLOUD_10WEEK_SPRINT_PLAN.md)（含 [滴答清单 CSV](docs/dida365_continew_cloud_10week_plan.csv) 与 [按周任务清单（无固定日期）](docs/study_plan_continew_cloud_10week_plain.txt)）
+- [10 周微服务实战冲刺计划](docs/10周冲刺计划.md)（含 [滴答清单导入](docs/滴答清单导入.csv) 与 [按周任务清单（无固定日期）](docs/按周任务清单.txt)）
 
 ## 许可证
 

@@ -3,13 +3,13 @@ ContiNew Cloud × backend-lab｜10 周实战任务清单
 9 个实战周，另有 1 个休整周，可自行安排。全程参考投入 344 小时。
 周内自由拆分、合并或调序，有依赖的任务先做前置部分。完成一项就打勾，通过本周验收后进入下一周。
 W01～W09 表示项目周次。括号里的 W2-D1、R1 等是 backend-lab 课号，用来查题。
-Spring AI 共 12 项实验，每项约 30 分钟，已计入本周工时。联调指南见两仓的 docs/AI_CHAT.md。
+Spring AI 共 12 项实验，每项约 30 分钟，已计入本周工时。联调指南见两仓的 docs/AI联调指南.md。
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 W01  微服务底座、资产台账与设备会话  ｜  参考 38 小时
 
 项目任务
-[ ] （R1、W2-D1、W11-D1、W11-D2）启动 docker/docker-compose.yml（PostgreSQL 16 / PostGIS、Redis 7.4 和 Nacos 3.0.3），依次拉起 continew-server(8001)、continew-gateway(8000) 与 biz-core-service(8010)，验证 Nacos 注册/配置热更新与 /doc.html 聚合文档。为 mulan-iot 的 TelemetryIngestPipeline 加入 volatile 停机开关和 LongAdder 计数器。
+[ ] （R1、W2-D1、W11-D1、W11-D2）在 mulan-iot 手写 TelemetryIngestPipeline，用 volatile 表示停止接收，用 LongAdder 统计已接收条数。用 JUnit 验证正常接收、并发计数和停机后拒收。基础环境搭建与启动检查已跳过，未验证，不计入本次交付。
 [ ] （W13-D1）梳理 continew-cloud 25 模块边界与 7 个 PostgreSQL 独立库。完善 continew-api-mulan OpenFeign 契约与 MulanEventTopics 主题，验证 continew-gateway 路由（/api/mulan/**）与 InnerPathBlockGlobalFilter 拦截公网 /inner/**。
 [ ] （W2-D4、W2-D5）精读 CloudContextFilter（X-Tenant-Id / X-Trace-Id 恢复与 finally 清理）和 FeignContextInterceptor。完善 mulan-asset 无人机/机巢/载荷台账与 /inner/mulan/asset/** 内部接口。在 mulan-iot 实现设备 SN 并发索引与匿名回调上下文隔离。
 [ ] （W2-D6）在 mulan-iot 实现 DroneSessionRegistry（open/heartbeat/close/evictExpired，连接代次防旧断线覆盖新连接），补齐并发单测。

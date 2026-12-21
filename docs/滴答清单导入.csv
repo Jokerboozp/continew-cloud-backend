@@ -1,7 +1,7 @@
 ﻿Folder Name,List Name,Title,Kind,Tags,Content,Is Check list,Start Date,Due Date,Reminder,Repeat,Priority,Status
-ContiNew Cloud,10周微服务冲刺,[2026-12-20] [Spring AI] `R1 + W2-D1 + W11-D1 + W11-D2`：启动 `docker/docker-compose...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
+ContiNew Cloud,10周微服务冲刺,[2026-12-20] [Spring AI] `R1 + W2-D1 + W11-D1 + W11-D2`：在 `mulan-iot` 手写 `TelemetryIngestPipeline`...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
 时长：日 8h
-任务：`R1 + W2-D1 + W11-D1 + W11-D2`：启动 `docker/docker-compose.yml`（PostGIS 16 + Redis 7.4 + Nacos 3.0.3），依次拉起 `continew-server`(8001)、`continew-gateway`(8000) 与 `biz-core-service`(8010)，验证 Nacos 注册/配置热更新与 `/doc.html` 聚合文档；在 `mulan-iot` 落地 `TelemetryIngestPipeline` `volatile` 停机开关 + `LongAdder` 计数器 · Spring AI（30 分钟）`continew-ai` / `AiApplication`，起服务并核对 8015、Nacos 与独立库，记录配置来源，不抄密钥",N,2026-12-20T09:00:00+0800,2026-12-20T22:00:00+0800,,,3,0
+任务：`R1 + W2-D1 + W11-D1 + W11-D2`：在 `mulan-iot` 手写 `TelemetryIngestPipeline`，用 `volatile` 表示停止接收，用 `LongAdder` 统计已接收条数。用 JUnit 验证正常接收、并发计数和停机后拒收。基础环境搭建与启动检查已跳过，未验证，不计入本次交付 · Spring AI（30 分钟）`continew-ai` / `AiApplication`，起服务并核对 8015、Nacos 与独立库，记录配置来源，不抄密钥",N,2026-12-20T09:00:00+0800,2026-12-20T22:00:00+0800,,,3,0
 ContiNew Cloud,10周微服务冲刺,[2026-12-21] [Spring AI] `W13-D1`：梳理 `continew-cloud` 25 模块边界与 7 个 PostgreS...,TEXT,continew-cloud,"W01（12/20 周日 ～ 12/25 周五，38h，周六休）：微服务底座、Same-Token/Feign 契约、资产台账与会话线程池
 时长：一 6h
 任务：`W13-D1`：梳理 `continew-cloud` 25 模块边界与 7 个 PostgreSQL 独立库；完善 `continew-api-mulan` OpenFeign 契约与 `MulanEventTopics` 主题，验证 `continew-gateway` 路由（`/api/mulan/**`）与 `InnerPathBlockGlobalFilter` 拦截公网 `/inner/**` · Spring AI（30 分钟）`continew-ai` / `ChatController`，画出 Gateway → AI → 系统鉴权与模型两条路径，发一次普通对话",N,2026-12-21T09:00:00+0800,2026-12-21T22:00:00+0800,,,3,0
