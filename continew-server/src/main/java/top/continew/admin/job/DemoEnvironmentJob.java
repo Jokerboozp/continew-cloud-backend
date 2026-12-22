@@ -21,7 +21,6 @@ import com.aizuda.snailjob.client.job.core.annotation.JobExecutor;
 import com.aizuda.snailjob.common.log.SnailJobLog;
 import com.baomidou.mybatisplus.core.plugins.IgnoreStrategy;
 import com.baomidou.mybatisplus.core.plugins.InterceptorIgnoreHelper;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import top.continew.admin.common.constant.CacheConstants;
@@ -65,6 +64,7 @@ import top.continew.starter.cache.redisson.util.RedisUtils;
 import top.continew.starter.core.constant.StringConstants;
 import top.continew.starter.extension.tenant.annotation.TenantIgnore;
 
+import jakarta.annotation.Resource;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
@@ -75,29 +75,48 @@ import java.util.function.BooleanSupplier;
  * @since 3.2.0
  */
 @Component
-@RequiredArgsConstructor
 public class DemoEnvironmentJob {
 
-    private final DictItemMapper dictItemMapper;
-    private final DictMapper dictMapper;
-    private final StorageMapper storageMapper;
-    private final NoticeMapper noticeMapper;
-    private final NoticeLogMapper noticeLogMapper;
-    private final MessageMapper messageMapper;
-    private final MessageLogMapper messageLogMapper;
-    private final UserMapper userMapper;
-    private final UserRoleMapper userRoleMapper;
-    private final UserSocialMapper userSocialMapper;
-    private final RoleMapper roleMapper;
-    private final RoleDeptMapper roleDeptMapper;
-    private final RoleMenuMapper roleMenuMapper;
-    private final MenuMapper menuMapper;
-    private final DeptMapper deptMapper;
-    private final AppMapper appMapper;
-    private final ClientMapper clientsMapper;
-    private final TenantMapper tenantMapper;
-    private final PackageMapper packageMapper;
-    private final PackageMenuMapper packageMenuMapper;
+    @Resource
+    private DictItemMapper dictItemMapper;
+    @Resource
+    private DictMapper dictMapper;
+    @Resource
+    private StorageMapper storageMapper;
+    @Resource
+    private NoticeMapper noticeMapper;
+    @Resource
+    private NoticeLogMapper noticeLogMapper;
+    @Resource
+    private MessageMapper messageMapper;
+    @Resource
+    private MessageLogMapper messageLogMapper;
+    @Resource
+    private UserMapper userMapper;
+    @Resource
+    private UserRoleMapper userRoleMapper;
+    @Resource
+    private UserSocialMapper userSocialMapper;
+    @Resource
+    private RoleMapper roleMapper;
+    @Resource
+    private RoleDeptMapper roleDeptMapper;
+    @Resource
+    private RoleMenuMapper roleMenuMapper;
+    @Resource
+    private MenuMapper menuMapper;
+    @Resource
+    private DeptMapper deptMapper;
+    @Resource
+    private AppMapper appMapper;
+    @Resource
+    private ClientMapper clientsMapper;
+    @Resource
+    private TenantMapper tenantMapper;
+    @Resource
+    private PackageMapper packageMapper;
+    @Resource
+    private PackageMenuMapper packageMenuMapper;
 
     private static final Long DELETE_FLAG = 10000L;
     private static final Long MESSAGE_FLAG = 0L;

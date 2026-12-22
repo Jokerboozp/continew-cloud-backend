@@ -31,7 +31,6 @@ import com.anji.captcha.service.CaptchaService;
 import com.wf.captcha.base.Captcha;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
 import org.dromara.sms4j.api.SmsBlend;
 import org.dromara.sms4j.api.entity.SmsResponse;
 import org.dromara.sms4j.core.factory.SmsFactory;
@@ -65,6 +64,7 @@ import top.continew.starter.ratelimiter.enums.LimitType;
 import top.continew.starter.validation.constraints.Mobile;
 import top.continew.starter.web.model.R;
 
+import jakarta.annotation.Resource;
 import jakarta.mail.MessagingException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.constraints.Email;
@@ -86,15 +86,19 @@ import java.util.concurrent.TimeUnit;
 @SaIgnore
 @Validated
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/captcha")
 public class CaptchaController {
 
-    private final ApplicationProperties applicationProperties;
-    private final CaptchaProperties captchaProperties;
-    private final GraphicCaptchaService graphicCaptchaService;
-    private final OptionService optionService;
-    private final SmsConfigService smsConfigService;
+    @Resource
+    private ApplicationProperties applicationProperties;
+    @Resource
+    private CaptchaProperties captchaProperties;
+    @Resource
+    private GraphicCaptchaService graphicCaptchaService;
+    @Resource
+    private OptionService optionService;
+    @Resource
+    private SmsConfigService smsConfigService;
 
     @Log(ignore = true)
     @Operation(summary = "获取行为验证码", description = "获取行为验证码（Base64编码）")

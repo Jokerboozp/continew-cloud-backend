@@ -16,12 +16,12 @@
 
 package top.continew.admin.config.satoken;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
@@ -32,12 +32,12 @@ import java.security.MessageDigest;
  * @since 4.2.0
  */
 @Component
-@RequiredArgsConstructor
 public class AccessTokenSecretValidator {
 
     private static final int MIN_SECRET_LENGTH = 32;
 
-    private final Environment environment;
+    @Resource
+    private Environment environment;
 
     @PostConstruct
     public void validate() {

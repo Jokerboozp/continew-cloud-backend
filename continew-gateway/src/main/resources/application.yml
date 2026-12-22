@@ -54,17 +54,6 @@ spring:
                     redis-rate-limiter.replenishRate: 5
                     redis-rate-limiter.burstCapacity: 10
                     key-resolver: "#{@ipKeyResolver}"
-            - id: biz-core-service
-              uri: lb://biz-core-service
-              predicates:
-                - Path=/api/biz/**
-              filters:
-                - StripPrefix=1
-                - name: RequestRateLimiter
-                  args:
-                    redis-rate-limiter.replenishRate: 50
-                    redis-rate-limiter.burstCapacity: 100
-                    key-resolver: "#{@ipKeyResolver}"
             - id: mulan-asset
               uri: lb://mulan-asset
               predicates:

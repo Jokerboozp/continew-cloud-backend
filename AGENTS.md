@@ -11,11 +11,15 @@
 - **新增模块必须在两处注册**：对应父目录 POM 的 `<modules>`，以及根 POM 的 `<dependencyManagement>`；若为对外提供接口的新业务微服务，需同步在 `continew-gateway/src/main/resources/application.yml` 增加路由、在 `docker/postgres/init/01-init-databases.sql` 增加建库语句，并在 `docker/nacos/` 提供配置模板。
 - **数据库结构变更必须走 Liquibase（全量 PostgreSQL 16+ / PostGIS）**：系统底座脚本位于 `continew-server/src/main/resources/db/changelog/postgresql/`；各业务微服务脚本位于各自模块的 `src/main/resources/db/changelog/`，禁止手工改库不留脚本。
 - **禁止硬编码敏感凭据**：密码、JWT 密钥、AK/SK 等不得硬编码进源码或生产配置。生产环境配置一律使用无默认值的环境变量占位符（如 `${DB_PWD}`、`${REDIS_PWD}`、`${NACOS_PWD}`）；本地 `dev` 配置可保留开发默认值以便开箱启动。
+- **优先使用注解驱动（能用注解就用注解）**：在自定义业务模块与云扩展模块中，凡是 Spring / Jakarta / 框架已提供标准注解的能力，一律优先用注解声明而非手写样板或硬编码获取：
+  - 依赖注入与配置绑定优先使用 `@Resource`（或 `@Autowired`）、`@Value`、`@ConfigurationProperties`，不再使用 `@RequiredArgsConstructor` + `private final` 样板写法，禁止保留无 `final` 字段的空 `@RequiredArgsConstructor`；
+  - Bean 注册、生命周期、参数校验、事务、异步、定时、事件监听、鉴权、幂等、分布式锁、字段填充等能力，优先使用 `@Component` / `@Service` / `@PostConstruct` / `@Validated` / `@Transactional` / `@Async` / `@Scheduled` / `@EventListener` / `@SaCheckPermission` / `@Idempotent` / `@DistributedLock` / `@AutoOperate` 等声明式注解，避免不必要的手动 `new` 装配或 `SpringUtil.getBean(...)`；
+  - 仅枚举类、普通值对象/实体，以及需按条件装配或动态传参的 `@AutoConfiguration` `@Bean` 工厂和单测直构类保留构造器。
 - **只做外科手术式改动**：除非明确要求，不对 `continew-system`、`continew-plugin`、`continew-common-admin` 中的 ContiNew 原生底座代码做无关重构。
 
 ## 项目概述
 
-**ContiNew Cloud** 是基于 ContiNew Admin 4.2.0（`continew-starter:2.17.0` / Spring Boot `3.5.16`）构建的 **「保底座、拆业务」最小 Spring Cloud Alibaba 微服务架构**，全量采用 **PostgreSQL 16+ / PostGIS**，包含系统底座、统一网关、通用业务模板以及木兰低空平台 4 个业务微服务。
+**ContiNew Cloud** 是基于 ContiNew Admin 4.2.0（`continew-starter:2.17.0` / Spring Boot `3.5.16`）构建的 **「保底座、拆业务」最小 Spring Cloud Alibaba 微服务架构**，全量采用 **PostgreSQL 16+ / PostGIS**，包含系统底座、统一网关、Spring AI 对话服务以及木兰低空平台 4 个业务微服务。
 
 - **当前版本**：`1.0.0`（`${revision}` 统一管理）
 - **主分支**：`main`
@@ -23,7 +27,7 @@
 - **构建工具**：Maven 3.9+（项目根目录自带 `./mvnw` / `mvnw.cmd`）
 - **核心套件**：Spring Boot `3.5.16` | Spring Cloud `2025.0.1` | Spring Cloud Alibaba `2025.0.0.0`（Nacos Client `3.0.3` / Sentinel `1.8.9`）| Sa-Token `1.45.0` | MyBatis-Plus `3.5.17` | Crane4j `2.10.0` | Redisson `3.52.0` | NextDoc4j `1.4.1`（Gateway `1.2.0`）
 
-## 核心架构与 25 模块拓扑
+## 核心架构与 23 模块拓扑
 
 根 `pom.xml` 通过 `flatten-maven-plugin` 统一解析 `${revision}`，全仓按「公共层 → 契约层 → 网关 / 系统底座 / 业务微服务」自底向上分层：
 
@@ -33,14 +37,12 @@
 | `continew-common/continew-common-admin` | 库模块 | 原 ContiNew Admin 公共基类与工具（`BaseController` / `BaseDO` / `BaseService` / `common.api` 等），供系统底座、插件与复用 CRUD 基类的业务模块引入 |
 | `continew-common/continew-common-web` | 库模块 | Servlet 微服务公共自动配置：Same-Token 防绕过、`CloudContextFilter`、零 RPC 数据权限、跨服务 Crane4j 容器、异步批量日志、`@Idempotent`、`@DistributedLock` |
 | `continew-common/continew-common-feign` | 库模块 | OpenFeign 统一配置：`FeignContextInterceptor`（透传 `Same-Token` / `X-Tenant-Id` / `Authorization` / `X-Trace-Id`）与 `FeignErrorDecoder` |
-| `continew-api/continew-api-system` | 契约模块 | 系统底座内部 Feign 契约（`RemoteUserApi` / `RemoteDictApi` / `RemoteTenantApi` / `RemoteLogApi`）、DTO 与 FallbackFactory |
-| `continew-api/continew-api-biz` | 契约模块 | 业务模板内部 Feign 契约（`RemoteBizDemoApi`）与 DTO |
+| `continew-api/continew-api-system` | 契约模块 | 系统底座内部 Feign 契约（`RemoteUserApi` / `RemoteDictApi` / `RemoteLogApi` / `RemoteAiAccessApi`）、DTO 与 FallbackFactory |
 | `continew-api/continew-api-mulan` | 契约模块 | 木兰低空业务域跨服务契约（`MulanAssetFeignClient`、`DroneBasicDTO`、`MulanEventTopics` MQ 主题规范） |
 | `continew-gateway` | `8000` / `continew-gateway` | 纯 WebFlux 统一入口：Sa-Token Reactor 鉴权、`/inner/**` 公网拦截、TraceId 与 Same-Token 注入、Redis 令牌桶限流、全局 JSON 异常处理、NextDoc4j 聚合文档 |
 | `continew-system` + `continew-plugin/*` | 库模块 | 原 ContiNew Admin 核心域（auth / system）与 4 个插件（open / tenant / schedule / generator） |
-| `continew-server` | `8001` / `continew-system` | 系统底座可执行服务：Nacos 注册、暴露 `/inner/user` / `/inner/dict` / `/inner/tenant` / `/inner/log`、提供 `DataPermissionSessionSyncService` |
+| `continew-server` | `8001` / `continew-system` | 系统底座可执行服务：Nacos 注册、暴露 `/inner/user` / `/inner/dict` / `/inner/log` / `/inner/ai/principal`、提供 `DataPermissionSessionSyncService` |
 | `continew-modules/continew-ai` | `8015` / `continew-ai` | Spring AI 1.1.8、普通与流式对话、历史和额度（库 `continew_ai`）。由 `RemoteAiAccessApi` 核验身份，先完成鉴权再调用模型。 |
-| `continew-modules/biz-core-service` | `8010` / `biz-core-service` | 干净通用业务微服务模板（独立 PG 库 `continew_biz`、Crane4j 批量用户姓名填充、异步日志） |
 | `continew-modules/mulan-asset` | `mulan-asset` | 木兰低空资源台账微服务（机巢 / 无人机 / 载荷 / 飞手 / 航线 / 地标，库 `mulan_asset`） |
 | `continew-modules/mulan-airspace` | `mulan-airspace` | 木兰空域管理与电子围栏微服务（PostGIS 空间索引与遥测分区，库 `mulan_airspace`） |
 | `continew-modules/mulan-task` | `mulan-task` | 木兰飞行任务与架次调度微服务（库 `mulan_task`） |
@@ -122,6 +124,7 @@
 | Javadoc 注释 | 类注释必须含 `@author` 与 `@since`（版本号如 `1.0.0`，禁止日期）；public 方法必须带 Javadoc；方法级禁止 `@author` |
 | 重载与全限定名 | 同组重载方法必须相邻声明；禁止在代码正文内联全限定类名 |
 | License Header | 新增原创 Java 文件使用 MITNC-1.0，保留已有 Apache-2.0 文件头和第三方版权声明，详见 [style/STYLE.md](style/STYLE.md) |
+| 注解优先 | 自定义模块中能用注解表达的能力一律优先使用注解（`@Resource` / `@Value` / `@ConfigurationProperties` 注入与绑定，`@Validated` / `@Transactional` / `@Async` / `@SaCheckPermission` / `@Idempotent` / `@DistributedLock` / `@AutoOperate` 等声明式能力），避免 `@RequiredArgsConstructor` + `private final` 样板与无必要的手动 `new` / `SpringUtil.getBean(...)`（枚举、值对象、条件 `@Bean` 工厂与单测直构类除外） |
 | Lombok 约定 | 见根目录 `lombok.config`：禁用 `@val`、`@Log4j`、`@Log4j2`，统一使用 `@Slf4j` |
 
 ## Git 与 CI 约定

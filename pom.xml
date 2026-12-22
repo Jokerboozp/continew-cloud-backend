@@ -140,11 +140,6 @@
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
-                <artifactId>continew-api-biz</artifactId>
-                <version>${revision}</version>
-            </dependency>
-            <dependency>
-                <groupId>${project.groupId}</groupId>
                 <artifactId>continew-api-mulan</artifactId>
                 <version>${revision}</version>
             </dependency>

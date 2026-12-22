@@ -17,7 +17,6 @@
 package top.continew.admin.mulan.asset.service.impl;
 
 import cn.hutool.core.util.StrUtil;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import top.continew.admin.common.base.service.BaseServiceImpl;
 import top.continew.admin.mulan.asset.mapper.PayloadMapper;
@@ -35,7 +34,6 @@ import top.continew.starter.core.util.validation.CheckUtils;
  * @since 5.0.0
  */
 @Service
-@RequiredArgsConstructor
 public class PayloadServiceImpl
     extends
     BaseServiceImpl<PayloadMapper, PayloadDO, PayloadResp, PayloadResp, PayloadQuery, PayloadReq>

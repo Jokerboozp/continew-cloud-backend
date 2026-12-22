@@ -20,7 +20,6 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.dev33.satoken.annotation.SaIgnore;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,6 +27,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import top.continew.admin.mulan.iot.config.MulanIotProperties;
 
+import jakarta.annotation.Resource;
 import java.util.Map;
 
 /**
@@ -38,11 +38,11 @@ import java.util.Map;
  */
 @Tag(name = "木兰物联接入 - 实时总线与回调 API")
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/mulan/iot")
 public class IotGatewayController {
 
-    private final MulanIotProperties mulanIotProperties;
+    @Resource
+    private MulanIotProperties mulanIotProperties;
 
     /**
      * 签发前端短期 EMQX 连接凭证（骨架占位）

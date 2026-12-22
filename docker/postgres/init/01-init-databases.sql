@@ -5,9 +5,6 @@ WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'continew_system')\gex
 SELECT 'CREATE DATABASE continew_ai'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'continew_ai')\gexec
 
-SELECT 'CREATE DATABASE continew_biz'
-WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'continew_biz')\gexec
-
 SELECT 'CREATE DATABASE mulan_asset'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'mulan_asset')\gexec
 

@@ -6,7 +6,6 @@
 package top.continew.cloud.ai;
 
 import feign.FeignException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -30,6 +29,7 @@ import top.continew.cloud.api.system.feign.RemoteAiAccessApi;
 import top.continew.cloud.common.core.constant.CloudHeaderConstants;
 import top.continew.cloud.common.core.model.CloudResult;
 
+import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -46,13 +46,16 @@ import java.util.UUID;
  */
 @RestController
 @RequestMapping("/ai")
-@RequiredArgsConstructor
 class ChatController {
 
-    private final RemoteAiAccessApi access;
-    private final ChatService service;
-    private final ChatStore store;
-    private final HttpServletRequest request;
+    @Resource
+    private RemoteAiAccessApi access;
+    @Resource
+    private ChatService service;
+    @Resource
+    private ChatStore store;
+    @Resource
+    private HttpServletRequest request;
 
     record Question(UUID conversationId, @NotBlank @Size(max = 4000) String message) {
     }

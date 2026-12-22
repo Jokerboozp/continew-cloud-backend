@@ -16,7 +16,6 @@
 
 package top.continew.admin.mulan.airspace.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import top.continew.admin.mulan.airspace.mapper.AirspaceZoneMapper;
 import top.continew.admin.mulan.airspace.model.entity.AirspaceZoneDO;
@@ -30,7 +29,6 @@ import top.continew.starter.data.service.impl.ServiceImpl;
  * @since 4.2.0
  */
 @Service
-@RequiredArgsConstructor
 public class AirspaceZoneServiceImpl
     extends ServiceImpl<AirspaceZoneMapper, AirspaceZoneDO>
     implements AirspaceZoneService {

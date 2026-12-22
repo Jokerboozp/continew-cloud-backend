@@ -17,7 +17,6 @@
 
     <modules>
         <module>continew-api-system</module>
-        <module>continew-api-biz</module>
         <module>continew-api-mulan</module>
     </modules>
 </project>

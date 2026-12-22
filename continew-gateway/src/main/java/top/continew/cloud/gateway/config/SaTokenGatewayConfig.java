@@ -26,7 +26,6 @@ import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpLogic;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.json.JSONUtil;
-import lombok.RequiredArgsConstructor;
 import org.redisson.api.RedissonClient;
 import org.redisson.codec.JsonJacksonCodec;
 import org.redisson.spring.starter.RedissonAutoConfigurationCustomizer;
@@ -38,6 +37,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.server.reactive.ServerHttpResponse;
 import top.continew.cloud.common.core.model.CloudResult;
 
+import jakarta.annotation.Resource;
+
 /**
  * 网关 Sa-Token Reactor 统一鉴权配置
  *
@@ -48,10 +49,10 @@ import top.continew.cloud.common.core.model.CloudResult;
  * @since 1.0.0
  */
 @Configuration
-@RequiredArgsConstructor
 public class SaTokenGatewayConfig {
 
-    private final GatewaySecurityProperties securityProperties;
+    @Resource
+    private GatewaySecurityProperties securityProperties;
 
     // 与系统服务保持相同编码，否则活跃时间带有 JSON 引号，Same-Token 也无法互认。
     @Bean

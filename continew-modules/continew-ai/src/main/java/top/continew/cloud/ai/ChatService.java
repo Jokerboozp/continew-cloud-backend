@@ -17,6 +17,8 @@ import reactor.core.scheduler.Schedulers;
 import top.continew.cloud.ai.ChatStore.Reply;
 import top.continew.cloud.ai.ChatStore.Turn;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
 import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.TimeoutException;
@@ -30,13 +32,18 @@ import java.util.concurrent.TimeoutException;
 @Service
 class ChatService {
 
-    private final ChatClient client;
-    private final ChatStore store;
-    private final Duration timeout;
+    @Resource
+    private ChatClient.Builder chatClientBuilder;
+    @Resource
+    private ChatStore store;
+    @Resource
+    private AiLimits limits;
+    private ChatClient client;
+    private Duration timeout;
 
-    ChatService(ChatClient.Builder builder, ChatStore store, AiLimits limits) {
-        this.client = builder.build();
-        this.store = store;
+    @PostConstruct
+    void init() {
+        this.client = chatClientBuilder.build();
         this.timeout = Duration.ofSeconds(limits.timeoutSeconds());
     }
 

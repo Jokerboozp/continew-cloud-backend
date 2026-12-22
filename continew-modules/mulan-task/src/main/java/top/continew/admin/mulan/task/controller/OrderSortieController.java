@@ -19,13 +19,13 @@ package top.continew.admin.mulan.task.controller;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import top.continew.admin.mulan.task.model.entity.OrderSortieDO;
 import top.continew.admin.mulan.task.service.OrderSortieService;
 
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**
@@ -36,11 +36,11 @@ import java.util.List;
  */
 @Tag(name = "木兰任务调度 - 飞行架次 API")
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/mulan/sorties")
 public class OrderSortieController {
 
-    private final OrderSortieService orderSortieService;
+    @Resource
+    private OrderSortieService orderSortieService;
 
     /**
      * 查询飞行架次列表（骨架占位）

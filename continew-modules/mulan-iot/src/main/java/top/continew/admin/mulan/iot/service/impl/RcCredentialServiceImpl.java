@@ -16,7 +16,6 @@
 
 package top.continew.admin.mulan.iot.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import top.continew.admin.mulan.iot.mapper.RcCredentialMapper;
 import top.continew.admin.mulan.iot.model.entity.RcCredentialDO;
@@ -30,7 +29,6 @@ import top.continew.starter.data.service.impl.ServiceImpl;
  * @since 4.2.0
  */
 @Service
-@RequiredArgsConstructor
 public class RcCredentialServiceImpl
     extends ServiceImpl<RcCredentialMapper, RcCredentialDO>
     implements RcCredentialService {

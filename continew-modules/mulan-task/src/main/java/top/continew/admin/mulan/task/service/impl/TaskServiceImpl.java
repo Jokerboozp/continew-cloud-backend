@@ -16,7 +16,6 @@
 
 package top.continew.admin.mulan.task.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import top.continew.admin.mulan.task.mapper.TaskMapper;
 import top.continew.admin.mulan.task.model.entity.TaskDO;
@@ -30,6 +29,5 @@ import top.continew.starter.data.service.impl.ServiceImpl;
  * @since 4.2.0
  */
 @Service
-@RequiredArgsConstructor
 public class TaskServiceImpl extends ServiceImpl<TaskMapper, TaskDO> implements TaskService {
 }

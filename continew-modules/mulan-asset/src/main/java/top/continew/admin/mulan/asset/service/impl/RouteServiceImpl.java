@@ -19,7 +19,6 @@ package top.continew.admin.mulan.asset.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import top.continew.admin.common.base.service.BaseServiceImpl;
 import top.continew.admin.mulan.asset.mapper.RouteMapper;
@@ -40,7 +39,6 @@ import java.util.List;
  * @since 5.0.0
  */
 @Service
-@RequiredArgsConstructor
 public class RouteServiceImpl
     extends BaseServiceImpl<RouteMapper, RouteDO, RouteResp, RouteResp, RouteQuery, RouteReq>
     implements RouteService {

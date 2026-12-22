@@ -26,7 +26,6 @@ import cn.dev33.satoken.sign.template.SaSignTemplate;
 import cn.dev33.satoken.sign.template.SaSignUtil;
 import cn.dev33.satoken.stp.StpInterface;
 import cn.dev33.satoken.stp.StpUtil;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.aop.framework.AopProxyUtils;
 import org.springframework.aop.support.AopUtils;
@@ -47,6 +46,7 @@ import top.continew.starter.core.exception.BusinessException;
 import top.continew.starter.core.util.validation.CheckUtils;
 import top.continew.starter.extension.crud.annotation.CrudRequestMapping;
 
+import jakarta.annotation.Resource;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -63,14 +63,18 @@ import java.util.stream.Stream;
  */
 @Slf4j
 @Configuration
-@RequiredArgsConstructor
 public class SaTokenConfiguration {
 
-    private final SaTokenExtensionProperties properties;
-    private final LoginPasswordProperties loginPasswordProperties;
-    private final OpenApiSignTemplate signTemplate;
-    private final ApplicationContext applicationContext;
-    private final AccessSessionValidator accessSessionValidator;
+    @Resource
+    private SaTokenExtensionProperties properties;
+    @Resource
+    private LoginPasswordProperties loginPasswordProperties;
+    @Resource
+    private OpenApiSignTemplate signTemplate;
+    @Resource
+    private ApplicationContext applicationContext;
+    @Resource
+    private AccessSessionValidator accessSessionValidator;
 
     /**
      * Sa-Token 权限认证配置

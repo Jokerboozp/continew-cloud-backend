@@ -24,7 +24,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -38,6 +37,7 @@ import top.continew.admin.system.service.DashboardService;
 import top.continew.starter.core.util.validation.ValidationUtils;
 import top.continew.starter.log.annotation.Log;
 
+import jakarta.annotation.Resource;
 import java.io.IOException;
 import java.util.List;
 
@@ -50,11 +50,11 @@ import java.util.List;
 @Tag(name = "仪表盘 API")
 @Log(ignore = true)
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/dashboard")
 public class DashboardController {
 
-    private final DashboardService dashboardService;
+    @Resource
+    private DashboardService dashboardService;
 
     @Operation(summary = "查询公告列表", description = "查询公告列表")
     @GetMapping("/notice")

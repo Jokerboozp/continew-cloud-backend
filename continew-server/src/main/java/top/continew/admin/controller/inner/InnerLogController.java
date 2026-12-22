@@ -19,7 +19,6 @@ package top.continew.admin.controller.inner;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.collection.CollUtil;
 import io.swagger.v3.oas.annotations.Hidden;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,6 +30,7 @@ import top.continew.cloud.api.system.dto.RemoteLogRecordDTO;
 import top.continew.cloud.common.core.model.CloudResult;
 import top.continew.starter.extension.tenant.util.TenantUtils;
 
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**
@@ -42,11 +42,11 @@ import java.util.List;
 @Hidden
 @SaIgnore
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/inner/log")
 public class InnerLogController {
 
-    private final LogMapper logMapper;
+    @Resource
+    private LogMapper logMapper;
 
     /**
      * 批量保存业务微服务上报的操作日志

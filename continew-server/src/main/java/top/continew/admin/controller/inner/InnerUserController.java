@@ -19,7 +19,6 @@ package top.continew.admin.controller.inner;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.collection.CollUtil;
 import io.swagger.v3.oas.annotations.Hidden;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,6 +27,7 @@ import top.continew.admin.system.mapper.user.UserMapper;
 import top.continew.admin.system.model.entity.user.UserDO;
 import top.continew.cloud.common.core.model.CloudResult;
 
+import jakarta.annotation.Resource;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -43,11 +43,11 @@ import java.util.Set;
 @Hidden
 @SaIgnore
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/inner/user")
 public class InnerUserController {
 
-    private final UserMapper userMapper;
+    @Resource
+    private UserMapper userMapper;
 
     /**
      * 批量根据用户 ID 查询昵称映射

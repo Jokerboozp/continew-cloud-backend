@@ -19,11 +19,12 @@ package top.continew.admin.config.datapermission;
 import cn.dev33.satoken.listener.SaTokenListenerForSimple;
 import cn.dev33.satoken.stp.parameter.SaLoginParameter;
 import cn.hutool.core.convert.Convert;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import top.continew.admin.common.context.UserContext;
 import top.continew.admin.common.context.UserContextHolder;
+
+import jakarta.annotation.Resource;
 
 /**
  * Sa-Token 登录事件监听器（零侵入底座登录流程，登录成功后自动同步权限与数据权限至 Redis Session）
@@ -33,10 +34,10 @@ import top.continew.admin.common.context.UserContextHolder;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class SaTokenCloudLoginListener extends SaTokenListenerForSimple {
 
-    private final DataPermissionSessionSyncService dataPermissionSessionSyncService;
+    @Resource
+    private DataPermissionSessionSyncService dataPermissionSessionSyncService;
 
     @Override
     public void doLogin(String loginType, Object loginId, String tokenValue,

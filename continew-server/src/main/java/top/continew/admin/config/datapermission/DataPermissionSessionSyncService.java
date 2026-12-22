@@ -18,7 +18,6 @@ package top.continew.admin.config.datapermission;
 
 import cn.dev33.satoken.session.SaSession;
 import cn.dev33.satoken.stp.StpUtil;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import top.continew.admin.common.context.UserContext;
@@ -27,6 +26,7 @@ import top.continew.admin.system.service.RoleDeptService;
 import top.continew.cloud.common.core.constant.CloudServiceConstants;
 import top.continew.cloud.common.core.model.DataPermissionContextDTO;
 
+import jakarta.annotation.Resource;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -43,11 +43,12 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class DataPermissionSessionSyncService {
 
-    private final DeptService deptService;
-    private final RoleDeptService roleDeptService;
+    @Resource
+    private DeptService deptService;
+    @Resource
+    private RoleDeptService roleDeptService;
 
     /**
      * 预计算并将数据权限上下文同步写入 Sa-Token Redis Session

@@ -19,13 +19,13 @@ package top.continew.admin.mulan.airspace.controller;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import top.continew.admin.mulan.airspace.model.entity.AirspaceZoneDO;
 import top.continew.admin.mulan.airspace.service.AirspaceZoneService;
 
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**
@@ -36,11 +36,11 @@ import java.util.List;
  */
 @Tag(name = "木兰空域监管 - 空域与围栏 API")
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/mulan/airspace/zones")
 public class AirspaceZoneController {
 
-    private final AirspaceZoneService airspaceZoneService;
+    @Resource
+    private AirspaceZoneService airspaceZoneService;
 
     /**
      * 查询空域与电子围栏列表（骨架占位）

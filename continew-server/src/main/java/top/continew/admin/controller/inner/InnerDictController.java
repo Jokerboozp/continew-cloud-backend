@@ -19,7 +19,6 @@ package top.continew.admin.controller.inner;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.json.JSONUtil;
 import io.swagger.v3.oas.annotations.Hidden;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +30,7 @@ import top.continew.cloud.common.core.constant.CloudServiceConstants;
 import top.continew.cloud.common.core.model.CloudResult;
 import top.continew.starter.extension.crud.model.resp.LabelValueResp;
 
+import jakarta.annotation.Resource;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
@@ -44,14 +44,15 @@ import java.util.List;
 @Hidden
 @SaIgnore
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/inner/dict")
 public class InnerDictController {
 
     private static final Duration DICT_CACHE_TTL = Duration.ofHours(2);
 
-    private final DictItemApi dictItemApi;
-    private final StringRedisTemplate stringRedisTemplate;
+    @Resource
+    private DictItemApi dictItemApi;
+    @Resource
+    private StringRedisTemplate stringRedisTemplate;
 
     /**
      * 按字典编码查询字典项，并同步刷新共享 Redis 键 {@code sys:dict:{code}}

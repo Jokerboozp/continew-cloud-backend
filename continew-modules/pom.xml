@@ -17,7 +17,6 @@
 
     <modules>
         <module>continew-ai</module>
-        <module>biz-core-service</module>
         <module>mulan-asset</module>
         <module>mulan-airspace</module>
         <module>mulan-task</module>

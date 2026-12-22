@@ -5,7 +5,6 @@
 
 package top.continew.cloud.ai;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.UserMessage;
@@ -16,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import top.continew.cloud.api.system.dto.AiPrincipal;
 
+import jakarta.annotation.Resource;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -30,12 +30,13 @@ import java.util.UUID;
  * @since 1.0.0
  */
 @Repository
-@RequiredArgsConstructor
 class ChatStore {
 
     private static final String TODAY = "(now() AT TIME ZONE 'Asia/Shanghai')::date";
-    private final JdbcTemplate db;
-    private final AiLimits limits;
+    @Resource
+    private JdbcTemplate db;
+    @Resource
+    private AiLimits limits;
 
     record Turn(AiPrincipal owner, UUID conversationId, UUID id, String question,
         List<Message> context, int inputEstimate, boolean created) {

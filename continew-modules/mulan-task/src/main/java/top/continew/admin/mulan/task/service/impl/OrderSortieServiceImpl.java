@@ -16,7 +16,6 @@
 
 package top.continew.admin.mulan.task.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import top.continew.admin.mulan.task.mapper.OrderSortieMapper;
 import top.continew.admin.mulan.task.model.entity.OrderSortieDO;
@@ -30,7 +29,6 @@ import top.continew.starter.data.service.impl.ServiceImpl;
  * @since 4.2.0
  */
 @Service
-@RequiredArgsConstructor
 public class OrderSortieServiceImpl
     extends ServiceImpl<OrderSortieMapper, OrderSortieDO>
     implements OrderSortieService {

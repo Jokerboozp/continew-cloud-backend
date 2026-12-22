@@ -23,7 +23,6 @@ import cn.hutool.core.util.URLUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import com.alicp.jetcache.anno.config.EnableMethodCache;
 import io.swagger.v3.oas.annotations.Hidden;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.ApplicationArguments;
@@ -45,6 +44,8 @@ import top.continew.starter.web.annotation.EnableGlobalResponse;
 import top.continew.starter.web.model.R;
 import top.nextdoc4j.core.configuration.NextDoc4jProperties;
 
+import jakarta.annotation.Resource;
+
 /**
  * 启动程序
  *
@@ -55,7 +56,6 @@ import top.nextdoc4j.core.configuration.NextDoc4jProperties;
 @EnableCrudApi
 @RestController
 @SpringBootApplication
-@RequiredArgsConstructor
 @EnableScheduling
 @EnableAsync(proxyTargetClass = true)
 @EnableGlobalResponse
@@ -65,8 +65,10 @@ import top.nextdoc4j.core.configuration.NextDoc4jProperties;
 @EnableMethodCache(basePackages = {"top.continew.admin"})
 public class ContiNewAdminApplication implements ApplicationRunner {
 
-    private final ApplicationProperties applicationProperties;
-    private final ServerProperties serverProperties;
+    @Resource
+    private ApplicationProperties applicationProperties;
+    @Resource
+    private ServerProperties serverProperties;
 
     public static void main(String[] args) {
         SpringApplication application = new SpringApplication(ContiNewAdminApplication.class);

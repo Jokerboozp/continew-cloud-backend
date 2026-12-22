@@ -34,8 +34,7 @@ continew-cloud
 │   ├── continew-common-web           # Servlet 微服务公共层：Same-Token 防绕过、租户/Trace 恢复、跨服务 Crane4j、异步批量日志
 │   └── continew-common-feign         # OpenFeign 拦截器（Same-Token / 租户 / Token / TraceId 透传）与错误解码器
 ├── continew-api                      # 跨服务契约层（仅放 Feign Client、降级工厂与 DTO）
-│   ├── continew-api-system           # RemoteUserApi / RemoteDictApi / RemoteTenantApi / RemoteLogApi
-│   ├── continew-api-biz              # RemoteBizDemoApi 业务契约示例
+│   ├── continew-api-system           # RemoteUserApi / RemoteDictApi / RemoteLogApi / RemoteAiAccessApi
 │   └── continew-api-mulan            # 木兰低空业务跨服务契约（MulanAssetFeignClient / DroneBasicDTO）
 ├── continew-gateway                  # 独立网关服务 [8000]（纯 WebFlux + Sa-Token Reactor + NextDoc4j 聚合）
 ├── continew-system                   # 原 ContiNew Admin 系统核心域
@@ -43,7 +42,6 @@ continew-cloud
 ├── continew-server                   # 系统底座启动服务 [8001]（Nacos 注册为 continew-system，暴露 /inner/**）
 ├── continew-modules                  # 独立演进的业务微服务目录
 │   ├── continew-ai                   # Spring AI 对话服务 [8015]（多轮对话、SSE、Token 配额）
-│   ├── biz-core-service              # 业务微服务模板 [8010]（PostgreSQL + Feign + Crane4j + 异步日志）
 │   ├── mulan-asset                   # 木兰低空资源台账服务（机巢 / 无人机 / 载荷 / 飞手 / 航线 / 地标）
 │   ├── mulan-airspace                # 木兰空域与电子围栏服务（PostGIS 空间索引与按月分区遥测）
 │   ├── mulan-task                    # 木兰飞行任务与架次调度服务
@@ -60,7 +58,7 @@ cd docker
 docker compose up -d
 ```
 
-PostgreSQL 启动后会自动初始化 `continew_system`（系统底座库）、`continew_biz`（业务模板库）、`continew_ai`（AI 对话库）及四个木兰业务库。如需启用 Nacos 共享配置，可将 `docker/nacos/` 下的 `application-common.yml` 与 `application-db.yml` 导入 Nacos 控制台（`http://127.0.0.1:8080`）。
+PostgreSQL 启动后会自动初始化 `continew_system`（系统底座库）、`continew_ai`（AI 对话库）及四个木兰业务库。如需启用 Nacos 共享配置，可将 `docker/nacos/` 下的 `application-common.yml` 与 `application-db.yml` 导入 Nacos 控制台（`http://127.0.0.1:8080`）。
 
 ### 2. 编译与四道静态门禁校验
 
@@ -75,8 +73,8 @@ mvn compile -Pformat
 ### 3. 启动顺序
 
 1. `continew-server`（系统底座，端口 `8001`，Nacos 服务名 `continew-system`）
-2. `biz-core-service`（业务微服务模板，端口 `8010`，Nacos 服务名 `biz-core-service`）
-3. `continew-gateway`（统一网关入口，端口 `8000`，聚合文档 `http://localhost:8000/doc.html`）
+2. `continew-gateway`（统一网关入口，端口 `8000`，聚合文档 `http://localhost:8000/doc.html`）
+3. `mulan-*`（木兰低空业务微服务，按需启动）
 4. [continew-ai](docs/AI联调指南.md)（可选，端口 `8015`，通过 `/api/ai/**` 访问，支持本地模拟模型）
 
 ## 配套文档与学习计划

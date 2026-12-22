@@ -35,11 +35,6 @@ public final class CloudServiceConstants {
     public static final String SYSTEM_SERVICE = "continew-system";
 
     /**
-     * 核心业务模板服务名
-     */
-    public static final String BIZ_CORE_SERVICE = "biz-core-service";
-
-    /**
      * 木兰低空资源台账服务名
      */
     public static final String MULAN_ASSET = "mulan-asset";
