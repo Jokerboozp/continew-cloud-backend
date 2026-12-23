@@ -35,7 +35,7 @@ spring:
             - id: continew-system
               uri: lb://continew-system
               predicates:
-                - Path=/api/auth/**,/api/system/**,/api/tenant/**,/api/common/**,/api/captcha/**,/api/dashboard/**,/api/monitor/**,/api/schedule/**,/api/generator/**,/api/open/**,/api/area/**,/api/code/**
+                - Path=/api/auth/**,/api/system/**,/api/tenant/**,/api/common/**,/api/captcha/**,/api/dashboard/**,/api/monitor/**,/api/schedule/**,/api/open/**,/api/area/**
               filters:
                 - StripPrefix=1
                 - name: RequestRateLimiter
@@ -119,14 +119,30 @@ sa-token:
   is-log: false
 
 nextdoc4j:
-  gateway:
+  enabled: true
+  extension:
     enabled: true
-    strategy: discover
-    discover:
-      enabled: true
-      version: openapi3
-      excluded-services:
-        - continew-gateway
+    brand:
+      title: 木兰低空平台接口文档
+      footer-text: 'Copyright © 2026 木兰低空平台'
+  gateway:
+    auto-discovery: false
+    services:
+      - name: 01-系统服务
+        url: /api/auth/v3/api-docs
+        service-id: continew-system
+      - name: 02-资产服务
+        url: /api/mulan/asset/v3/api-docs
+        service-id: mulan-asset
+      - name: 03-空域服务
+        url: /api/mulan/airspace/v3/api-docs
+        service-id: mulan-airspace
+      - name: 04-任务服务
+        url: /api/mulan/tasks/v3/api-docs
+        service-id: mulan-task
+      - name: 05-物联服务
+        url: /api/mulan/iot/v3/api-docs
+        service-id: mulan-iot
 
 management:
   endpoints:

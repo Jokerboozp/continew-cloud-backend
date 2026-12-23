@@ -31,34 +31,23 @@ import top.continew.admin.system.mapper.DeptMapper;
 import top.continew.admin.system.mapper.DictItemMapper;
 import top.continew.admin.system.mapper.DictMapper;
 import top.continew.admin.system.mapper.MenuMapper;
-import top.continew.admin.system.mapper.MessageLogMapper;
-import top.continew.admin.system.mapper.MessageMapper;
-import top.continew.admin.system.mapper.NoticeLogMapper;
-import top.continew.admin.system.mapper.NoticeMapper;
 import top.continew.admin.system.mapper.RoleDeptMapper;
 import top.continew.admin.system.mapper.RoleMapper;
 import top.continew.admin.system.mapper.RoleMenuMapper;
 import top.continew.admin.system.mapper.StorageMapper;
 import top.continew.admin.system.mapper.UserRoleMapper;
 import top.continew.admin.system.mapper.user.UserMapper;
-import top.continew.admin.system.mapper.user.UserSocialMapper;
 import top.continew.admin.system.model.entity.ClientDO;
 import top.continew.admin.system.model.entity.DeptDO;
 import top.continew.admin.system.model.entity.DictDO;
 import top.continew.admin.system.model.entity.DictItemDO;
 import top.continew.admin.system.model.entity.MenuDO;
-import top.continew.admin.system.model.entity.MessageDO;
-import top.continew.admin.system.model.entity.MessageLogDO;
-import top.continew.admin.system.model.entity.NoticeDO;
-import top.continew.admin.system.model.entity.NoticeLogDO;
 import top.continew.admin.system.model.entity.RoleDO;
 import top.continew.admin.system.model.entity.RoleDeptDO;
 import top.continew.admin.system.model.entity.RoleMenuDO;
 import top.continew.admin.system.model.entity.StorageDO;
 import top.continew.admin.system.model.entity.UserRoleDO;
 import top.continew.admin.system.model.entity.user.UserDO;
-import top.continew.admin.tenant.mapper.PackageMapper;
-import top.continew.admin.tenant.mapper.PackageMenuMapper;
 import top.continew.admin.tenant.mapper.TenantMapper;
 import top.continew.starter.cache.redisson.util.RedisUtils;
 import top.continew.starter.core.constant.StringConstants;
@@ -84,19 +73,9 @@ public class DemoEnvironmentJob {
     @Resource
     private StorageMapper storageMapper;
     @Resource
-    private NoticeMapper noticeMapper;
-    @Resource
-    private NoticeLogMapper noticeLogMapper;
-    @Resource
-    private MessageMapper messageMapper;
-    @Resource
-    private MessageLogMapper messageLogMapper;
-    @Resource
     private UserMapper userMapper;
     @Resource
     private UserRoleMapper userRoleMapper;
-    @Resource
-    private UserSocialMapper userSocialMapper;
     @Resource
     private RoleMapper roleMapper;
     @Resource
@@ -113,13 +92,8 @@ public class DemoEnvironmentJob {
     private ClientMapper clientsMapper;
     @Resource
     private TenantMapper tenantMapper;
-    @Resource
-    private PackageMapper packageMapper;
-    @Resource
-    private PackageMenuMapper packageMenuMapper;
 
     private static final Long DELETE_FLAG = 10000L;
-    private static final Long MESSAGE_FLAG = 0L;
     private static final List<Long> USER_FLAG = List
         .of(1L, 547889293968801822L, 547889293968801823L, 547889293968801824L, 547889293968801825L,
             547889293968801826L, 547889293968801827L, 547889293968801828L, 547889293968801829L,
@@ -149,10 +123,6 @@ public class DemoEnvironmentJob {
             Long storageCount =
                 storageMapper.lambdaQuery().gt(StorageDO::getId, DELETE_FLAG).count();
             this.log(storageCount, "存储");
-            Long noticeCount = noticeMapper.lambdaQuery().gt(NoticeDO::getId, DELETE_FLAG).count();
-            this.log(noticeCount, "公告");
-            Long messageCount = messageMapper.lambdaQuery().count();
-            this.log(messageCount, "通知");
             Long userCount = userMapper.lambdaQuery().notIn(UserDO::getId, USER_FLAG).count();
             this.log(userCount, "用户");
             Long roleCount = roleMapper.lambdaQuery().notIn(RoleDO::getId, ROLE_FLAG).count();
@@ -167,18 +137,12 @@ public class DemoEnvironmentJob {
             this.log(clientCount, "客户端");
             Long tenantCount = tenantMapper.lambdaQuery().count();
             this.log(tenantCount, "租户");
-            Long packageCount = packageMapper.lambdaQuery().count();
-            this.log(packageCount, "套餐");
             InterceptorIgnoreHelper.handle(IgnoreStrategy.builder().blockAttack(true).build());
             SnailJobLog.REMOTE.info("演示环境待清理数据项检测完成，开始执行清理。");
             // 清理关联数据
-            noticeLogMapper.lambdaUpdate().gt(NoticeLogDO::getNoticeId, DELETE_FLAG).remove();
-            messageLogMapper.lambdaUpdate().gt(MessageLogDO::getMessageId, MESSAGE_FLAG).remove();
             roleDeptMapper.lambdaUpdate().notIn(RoleDeptDO::getRoleId, ROLE_FLAG).remove();
             roleMenuMapper.lambdaUpdate().notIn(RoleMenuDO::getRoleId, ROLE_FLAG).remove();
             userRoleMapper.lambdaUpdate().gt(UserRoleDO::getId, USER_ROLE_FLAG).remove();
-            userSocialMapper.lambdaUpdate().remove();
-            packageMenuMapper.lambdaUpdate().remove();
             SnailJobLog.REMOTE.info("关联表数据项清理完成。");
             // 清理具体数据
             this.clean(dictItemCount, "字典项", null, () -> dictItemMapper.lambdaUpdate()
@@ -190,12 +154,6 @@ public class DemoEnvironmentJob {
                     .remove());
             this.clean(storageCount, "存储", null, () -> storageMapper.lambdaUpdate()
                 .gt(StorageDO::getId, DELETE_FLAG)
-                .remove());
-            this.clean(noticeCount, "公告", null, () -> noticeMapper.lambdaUpdate()
-                .gt(NoticeDO::getId, DELETE_FLAG)
-                .remove());
-            this.clean(messageCount, "通知", null, () -> messageMapper.lambdaUpdate()
-                .gt(MessageDO::getId, MESSAGE_FLAG)
                 .remove());
             this.clean(userCount, "用户", null,
                 () -> userMapper.lambdaUpdate().notIn(UserDO::getId, USER_FLAG).remove());
@@ -213,7 +171,6 @@ public class DemoEnvironmentJob {
                 .gt(ClientDO::getId, DEPT_FLAG)
                 .remove());
             this.clean(tenantCount, "租户", null, () -> tenantMapper.lambdaUpdate().remove());
-            this.clean(packageCount, "套餐", null, () -> packageMapper.lambdaUpdate().remove());
             SnailJobLog.REMOTE.info("演示环境数据已清理完成。");
             SnailJobLog.REMOTE.info("定时任务 [重置演示环境数据] 执行结束。");
         } finally {

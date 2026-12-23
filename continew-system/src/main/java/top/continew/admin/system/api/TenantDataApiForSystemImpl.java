@@ -22,9 +22,9 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import top.continew.admin.common.api.tenant.PackageMenuApi;
 import top.continew.admin.common.api.tenant.TenantApi;
 import top.continew.admin.common.api.tenant.TenantDataApi;
+import top.continew.admin.common.config.TenantExtensionProperties;
 import top.continew.admin.common.constant.GlobalConstants;
 import top.continew.admin.common.enums.DataScopeEnum;
 import top.continew.admin.common.enums.DisEnableStatusEnum;
@@ -34,20 +34,20 @@ import top.continew.admin.common.model.dto.TenantDTO;
 import top.continew.admin.common.util.SecureUtils;
 import top.continew.admin.system.mapper.DeptMapper;
 import top.continew.admin.system.mapper.LogMapper;
-import top.continew.admin.system.mapper.MessageMapper;
-import top.continew.admin.system.mapper.NoticeMapper;
 import top.continew.admin.system.mapper.RoleDeptMapper;
 import top.continew.admin.system.mapper.RoleMapper;
 import top.continew.admin.system.mapper.RoleMenuMapper;
 import top.continew.admin.system.mapper.UserRoleMapper;
 import top.continew.admin.system.mapper.user.UserMapper;
 import top.continew.admin.system.mapper.user.UserPasswordHistoryMapper;
-import top.continew.admin.system.mapper.user.UserSocialMapper;
 import top.continew.admin.system.model.entity.DeptDO;
 import top.continew.admin.system.model.entity.FileDO;
 import top.continew.admin.system.model.entity.RoleDO;
 import top.continew.admin.system.model.entity.user.UserDO;
+import top.continew.admin.system.model.query.MenuQuery;
+import top.continew.admin.system.model.resp.MenuResp;
 import top.continew.admin.system.service.FileService;
+import top.continew.admin.system.service.MenuService;
 import top.continew.admin.system.service.RoleMenuService;
 import top.continew.admin.system.service.UserRoleService;
 import top.continew.starter.auth.refresh.token.service.SessionInvalidationService;
@@ -69,8 +69,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TenantDataApiForSystemImpl implements TenantDataApi {
 
-    private final PackageMenuApi packageMenuApi;
     private final TenantApi tenantApi;
+    private final TenantExtensionProperties tenantExtensionProperties;
+    private final MenuService menuService;
     private final UserRoleService userRoleService;
     private final FileService fileService;
     private final RoleMenuService roleMenuService;
@@ -78,14 +79,10 @@ public class TenantDataApiForSystemImpl implements TenantDataApi {
     private final RoleMapper roleMapper;
     private final RoleMenuMapper roleMenuMapper;
     private final LogMapper logMapper;
-    private final MessageMapper messageMapper;
-    private final MessageMapper messageUserMapper;
-    private final NoticeMapper noticeMapper;
     private final RoleDeptMapper roleDeptMapper;
     private final UserMapper userMapper;
     private final UserPasswordHistoryMapper userPasswordHistoryMapper;
     private final UserRoleMapper userRoleMapper;
-    private final UserSocialMapper userSocialMapper;
     private final SessionInvalidationService sessionInvalidationService;
 
     @Override
@@ -98,7 +95,11 @@ public class TenantDataApiForSystemImpl implements TenantDataApi {
             // 初始化角色
             Long roleId = this.initRoleData();
             // 角色绑定菜单
-            List<Long> menuIds = packageMenuApi.listMenuIdsByPackageId(tenant.getPackageId());
+            MenuQuery menuQuery = new MenuQuery();
+            menuQuery.setStatus(DisEnableStatusEnum.ENABLE);
+            menuQuery.setExcludeMenuIdList(tenantExtensionProperties.getIgnoreMenus());
+            List<Long> menuIds =
+                CollUtils.mapToList(menuService.list(menuQuery, null), MenuResp::getId);
             roleMenuService.add(menuIds, roleId);
             // 初始化管理用户
             Long userId = this.initUserData(tenant, deptId);
@@ -125,11 +126,6 @@ public class TenantDataApiForSystemImpl implements TenantDataApi {
         }
         // 日志清除
         logMapper.delete(queryWrapper);
-        // 消息清除
-        messageMapper.delete(queryWrapper);
-        messageUserMapper.delete(queryWrapper);
-        // 通知清除
-        noticeMapper.delete(queryWrapper);
         // 角色相关数据清除
         roleMapper.delete(queryWrapper);
         roleDeptMapper.delete(queryWrapper);
@@ -138,7 +134,6 @@ public class TenantDataApiForSystemImpl implements TenantDataApi {
         userMapper.delete(queryWrapper);
         userPasswordHistoryMapper.delete(queryWrapper);
         userRoleMapper.delete(queryWrapper);
-        userSocialMapper.delete(queryWrapper);
     }
 
     @Override

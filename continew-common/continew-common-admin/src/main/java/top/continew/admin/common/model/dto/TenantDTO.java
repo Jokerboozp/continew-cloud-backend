@@ -52,9 +52,4 @@ public class TenantDTO implements Serializable {
      * 管理员密码
      */
     private String adminPassword;
-
-    /**
-     * 套餐 ID
-     */
-    private Long packageId;
 }

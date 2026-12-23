@@ -108,12 +108,6 @@
             <artifactId>nextdoc4j-plugin-security-satoken</artifactId>
         </dependency>
 
-        <!-- ContiNew Starter 认证模块 - JustAuth -->
-        <dependency>
-            <groupId>top.continew.starter</groupId>
-            <artifactId>continew-starter-auth-justauth</artifactId>
-        </dependency>
-
         <!-- ContiNew Starter 认证模块 - Refresh Token（可轮换的登录会话） -->
         <dependency>
             <groupId>top.continew.starter</groupId>
@@ -155,28 +149,10 @@
             <artifactId>continew-starter-captcha-graphic</artifactId>
         </dependency>
 
-        <!-- ContiNew Starter 验证码模块 - 行为验证码 -->
-        <dependency>
-            <groupId>top.continew.starter</groupId>
-            <artifactId>continew-starter-captcha-behavior</artifactId>
-        </dependency>
-
         <!-- ContiNew Starter 消息模块 - 邮件 -->
         <dependency>
             <groupId>top.continew.starter</groupId>
             <artifactId>continew-starter-messaging-mail</artifactId>
-        </dependency>
-
-        <!-- ContiNew Starter 消息模块 - WebSocket -->
-        <dependency>
-            <groupId>top.continew.starter</groupId>
-            <artifactId>continew-starter-messaging-websocket</artifactId>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.springframework.boot</groupId>
-                    <artifactId>spring-boot-starter-web</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
         <!-- ContiNew Starter 日志模块 - 拦截器版（Spring Boot Actuator HttpTrace 增强版） -->

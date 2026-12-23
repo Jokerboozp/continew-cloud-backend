@@ -16,16 +16,12 @@
 
 package top.continew.admin.tenant.model.resp;
 
-import cn.crane4j.annotation.AssembleMethod;
-import cn.crane4j.annotation.ContainerMethod;
-import cn.crane4j.annotation.Mapping;
 import cn.idev.excel.annotation.ExcelIgnoreUnannotated;
 import cn.idev.excel.annotation.ExcelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import top.continew.admin.common.base.model.resp.BaseDetailResp;
 import top.continew.admin.common.enums.DisEnableStatusEnum;
-import top.continew.admin.tenant.service.PackageService;
 import top.continew.starter.excel.converter.ExcelBaseEnumConverter;
 
 import java.io.Serial;
@@ -100,20 +96,4 @@ public class TenantResp extends BaseDetailResp {
     @Schema(description = "管理员用户名", example = "admin")
     @ExcelProperty(value = "管理员用户名", order = 9)
     private String adminUsername;
-
-    /**
-     * 套餐 ID
-     */
-    @Schema(description = "套餐 ID", example = "1")
-    @AssembleMethod(props = @Mapping(src = "name", ref = "packageName"),
-        targetType = PackageService.class,
-        method = @ContainerMethod(bindMethod = "get", resultType = PackageResp.class))
-    private Long packageId;
-
-    /**
-     * 套餐名称
-     */
-    @Schema(description = "套餐名称", example = "初级套餐")
-    @ExcelProperty(value = "套餐名称", order = 10)
-    private String packageName;
 }

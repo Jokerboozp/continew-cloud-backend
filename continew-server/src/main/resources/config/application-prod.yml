@@ -1,7 +1,7 @@
 --- ### 应用配置
 application:
-  # URL（跨域配置默认放行此 URL，第三方登录回调默认使用此 URL 为前缀，请注意更改为你实际的前端 URL）
-  url: https://admin.continew.top
+  # URL（跨域配置默认放行此 URL，请注意更改为你实际的前端 URL）
+  url: ${APP_URL:http://localhost:8000}
   # 是否为生产环境
   production: true
 
@@ -157,17 +157,6 @@ continew-starter.encrypt.field:
 
 --- ### 验证码配置
 continew-starter.captcha:
-  ## 行为验证码
-  behavior:
-    enabled: true
-    cache-type: REDIS
-    water-mark:
-    # 一分钟内接口请求次数限制开关（默认：0，关闭，开启后下方失败锁定配置才会生效）
-    req-frequency-limit-enable: 0
-    # 一分钟内验证码最多失败次数限制（默认：5次）
-    req-get-lock-limit: 5
-    # 一分钟内验证码最多失败次数限制达标后锁定时间（默认：300秒）
-    req-get-lock-seconds: 300
   ## 图形验证码
   graphic:
     # 类型
@@ -176,22 +165,6 @@ continew-starter.captcha:
     length: 4
     # 过期时间
     expirationInMinutes: 2
-## 其他验证码配置
-captcha:
-  ## 邮箱验证码配置
-  mail:
-    # 内容长度
-    length: 6
-    # 过期时间
-    expirationInMinutes: 5
-    # 模板路径
-    templatePath: mail/captcha.ftl
-  ## 短信验证码配置
-  sms:
-    # 内容长度
-    length: 6
-    # 过期时间
-    expirationInMinutes: 5
 
 --- ### 短信配置
 ## 提示：配置文件方式和 [系统管理/系统配置/短信配置] 功能可任选其一方式使用，也可共同使用，但实际开发时建议选择一种，注释或删除另一方
@@ -224,35 +197,6 @@ sms:
 #          class: javax.net.ssl.SSLSocketFactory
 #          port: 465
 
---- ### WebSocket 配置
-continew-starter.messaging.websocket:
-  enabled: true
-  path: /websocket
-  # 配置允许跨域的域名
-  allowed-origins:
-    - ${application.url}
-
---- ### Just Auth 配置
-## 第三方登录为可选能力，生产环境默认关闭；启用后仅需注入实际使用平台的凭据
-##（命名规则：JUSTAUTH_<平台>_CLIENT_ID / JUSTAUTH_<平台>_SECRET）
-continew-starter.justauth:
-  enabled: ${JUSTAUTH_ENABLED:false}
-  type:
-    WECHAT_OPEN:
-      client-id: ${JUSTAUTH_WECHAT_OPEN_CLIENT_ID:}
-      client-secret: ${JUSTAUTH_WECHAT_OPEN_SECRET:}
-      redirect-uri: ${application.url}/social/callback?source=wechat_open
-    GITEE:
-      client-id: ${JUSTAUTH_GITEE_CLIENT_ID:}
-      client-secret: ${JUSTAUTH_GITEE_SECRET:}
-      redirect-uri: ${application.url}/social/callback?source=gitee
-    GITHUB:
-      client-id: ${JUSTAUTH_GITHUB_CLIENT_ID:}
-      client-secret: ${JUSTAUTH_GITHUB_SECRET:}
-      redirect-uri: ${application.url}/social/callback?source=github
-  cache:
-    type: REDIS
-
 --- ### Sa-Token 扩展配置
 sa-token:
   # 生产环境必须显式设置 Access Token JWT 密钥，不允许继承开发默认值。
@@ -266,7 +210,6 @@ sa-token:
       - /*/*.html
       - /*/*.css
       - /*/*.js
-      - /websocket/**
       # 本地存储资源
       - /file/**
 

@@ -19,16 +19,10 @@ package top.continew.admin.auth.controller;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.hutool.core.bean.BeanUtil;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import me.zhyd.oauth.request.AuthRequest;
-import me.zhyd.oauth.utils.AuthStateUtils;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -36,19 +30,14 @@ import org.springframework.web.bind.annotation.RestController;
 import top.continew.admin.auth.model.req.LoginReq;
 import top.continew.admin.auth.model.resp.LoginResp;
 import top.continew.admin.auth.model.resp.RouteResp;
-import top.continew.admin.auth.model.resp.SocialAuthAuthorizeResp;
 import top.continew.admin.auth.model.resp.UserInfoResp;
 import top.continew.admin.auth.service.AuthService;
 import top.continew.admin.common.context.UserContext;
 import top.continew.admin.common.context.UserContextHolder;
-import top.continew.admin.system.enums.SocialSourceEnum;
 import top.continew.admin.system.model.resp.user.UserDetailResp;
 import top.continew.admin.system.service.UserService;
-import top.continew.starter.auth.justauth.AuthRequestFactory;
-import top.continew.starter.core.util.validation.ValidationUtils;
 import top.continew.starter.log.annotation.Log;
 import top.continew.starter.log.enums.Include;
-import top.continew.starter.validation.constraints.EnumValue;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -71,8 +60,6 @@ public class AuthController {
 
     private final AuthService authService;
     private final UserService userService;
-    // 第三方登录为可选能力，未启用时 Starter 不注册 AuthRequestFactory，故惰性获取
-    private final ObjectProvider<AuthRequestFactory> authRequestFactoryProvider;
 
     /**
      * 用户登录
@@ -89,26 +76,6 @@ public class AuthController {
     public LoginResp login(@RequestBody @Valid LoginReq req, HttpServletRequest request,
         HttpServletResponse response) {
         return authService.login(req, request, response);
-    }
-
-    /**
-     * 三方账号登录授权
-     *
-     * @param source 第三方平台来源
-     * @return 授权地址响应
-     */
-    @SaIgnore
-    @Operation(summary = "三方账号登录授权", description = "三方账号登录授权")
-    @Parameter(name = "source", description = "来源", example = "gitee", in = ParameterIn.PATH)
-    @GetMapping("/{source}")
-    public SocialAuthAuthorizeResp authorize(@PathVariable @EnumValue(
-        value = SocialSourceEnum.class, message = "第三方平台无效") String source) {
-        AuthRequestFactory authRequestFactory = authRequestFactoryProvider.getIfAvailable();
-        ValidationUtils.throwIf(authRequestFactory == null, "暂未启用第三方登录");
-        AuthRequest authRequest = authRequestFactory.getAuthRequest(source);
-        return SocialAuthAuthorizeResp.builder()
-            .authorizeUrl(authRequest.authorize(AuthStateUtils.createState()))
-            .build();
     }
 
     /**

@@ -16,8 +16,6 @@
 
 package top.continew.admin.common.api.tenant;
 
-import java.util.List;
-
 /**
  * 租户业务 API
  *
@@ -40,12 +38,4 @@ public interface TenantApi {
      * @param userId   用户 ID
      */
     void bindAdminUser(Long tenantId, Long userId);
-
-    /**
-     * 查询指定套餐当前关联的租户 ID。
-     *
-     * @param packageId 套餐 ID
-     * @return 租户 ID 列表
-     */
-    List<Long> listIdByPackageId(Long packageId);
 }

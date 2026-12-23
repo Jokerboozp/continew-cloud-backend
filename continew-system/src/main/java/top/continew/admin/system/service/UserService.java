@@ -20,7 +20,6 @@ import org.springframework.web.multipart.MultipartFile;
 import top.continew.admin.common.base.service.BaseService;
 import top.continew.admin.system.model.entity.user.UserDO;
 import top.continew.admin.system.model.query.UserQuery;
-import top.continew.admin.system.model.req.user.UserBasicInfoUpdateReq;
 import top.continew.admin.system.model.req.user.UserImportReq;
 import top.continew.admin.system.model.req.user.UserPasswordResetReq;
 import top.continew.admin.system.model.req.user.UserReq;
@@ -85,24 +84,6 @@ public interface UserService
     void updateRole(UserRoleUpdateReq updateReq, Long id);
 
     /**
-     * 上传头像
-     *
-     * @param avatar 头像文件
-     * @param id     ID
-     * @return 新头像路径
-     * @throws IOException /
-     */
-    String updateAvatar(MultipartFile avatar, Long id) throws IOException;
-
-    /**
-     * 修改基础信息
-     *
-     * @param req 修改信息
-     * @param id  ID
-     */
-    void updateBasicInfo(UserBasicInfoUpdateReq req, Long id);
-
-    /**
      * 修改密码
      *
      * @param oldPassword 当前密码
@@ -110,24 +91,6 @@ public interface UserService
      * @param id          ID
      */
     void updatePassword(String oldPassword, String newPassword, Long id);
-
-    /**
-     * 修改手机号
-     *
-     * @param newPhone    新手机号
-     * @param oldPassword 当前密码
-     * @param id          ID
-     */
-    void updatePhone(String newPhone, String oldPassword, Long id);
-
-    /**
-     * 修改邮箱
-     *
-     * @param newEmail    新邮箱
-     * @param oldPassword 当前密码
-     * @param id          ID
-     */
-    void updateEmail(String newEmail, String oldPassword, Long id);
 
     /**
      * 根据用户名查询

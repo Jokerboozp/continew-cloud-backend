@@ -26,7 +26,6 @@ import static top.continew.admin.system.enums.PasswordPolicyEnum.PASSWORD_REQUIR
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.io.file.FileNameUtil;
 import cn.hutool.core.io.resource.ResourceUtil;
 import cn.hutool.core.lang.UUID;
 import cn.hutool.core.map.MapUtil;
@@ -50,7 +49,6 @@ import lombok.extern.slf4j.Slf4j;
 import me.ahoo.cosid.IdGenerator;
 import me.ahoo.cosid.provider.DefaultIdGeneratorProvider;
 import net.dreamlu.mica.core.result.R;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -71,7 +69,6 @@ import top.continew.admin.system.model.entity.RoleDO;
 import top.continew.admin.system.model.entity.UserRoleDO;
 import top.continew.admin.system.model.entity.user.UserDO;
 import top.continew.admin.system.model.query.UserQuery;
-import top.continew.admin.system.model.req.user.UserBasicInfoUpdateReq;
 import top.continew.admin.system.model.req.user.UserImportReq;
 import top.continew.admin.system.model.req.user.UserImportRowReq;
 import top.continew.admin.system.model.req.user.UserPasswordResetReq;
@@ -82,13 +79,11 @@ import top.continew.admin.system.model.resp.user.UserImportParseResp;
 import top.continew.admin.system.model.resp.user.UserImportResp;
 import top.continew.admin.system.model.resp.user.UserResp;
 import top.continew.admin.system.service.DeptService;
-import top.continew.admin.system.service.FileService;
 import top.continew.admin.system.service.OptionService;
 import top.continew.admin.system.service.RoleService;
 import top.continew.admin.system.service.UserPasswordHistoryService;
 import top.continew.admin.system.service.UserRoleService;
 import top.continew.admin.system.service.UserService;
-import top.continew.admin.system.service.UserSocialService;
 import top.continew.starter.auth.refresh.token.api.AuthPolicyWriteLocked;
 import top.continew.starter.auth.refresh.token.support.UserArgumentPolicyLockTargetResolver;
 import top.continew.starter.cache.redisson.util.RedisUtils;
@@ -101,8 +96,6 @@ import top.continew.starter.encrypt.field.util.EncryptHelper;
 import top.continew.starter.extension.crud.model.query.PageQuery;
 import top.continew.starter.extension.crud.model.query.SortQuery;
 import top.continew.starter.extension.crud.model.resp.PageResp;
-import top.continew.starter.storage.core.FileStorageService;
-import top.continew.starter.storage.domain.model.resp.FileInfo;
 
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletResponse;
@@ -136,20 +129,13 @@ public class UserServiceImpl
 
     private final PasswordEncoder passwordEncoder;
     private final UserPasswordHistoryService userPasswordHistoryService;
-    private final UserSocialService userSocialService;
     private final UserRoleService userRoleService;
     private final OptionService optionService;
     private final RoleService roleService;
     private final OnlineUserService onlineUserService;
-    private final FileService fileService;
-    private final FileStorageService fileStorageService;
 
     @Resource
     private DeptService deptService;
-    @Value("${avatar.support-suffix}")
-    private String[] avatarSupportSuffix;
-    @Value("${avatar.path}")
-    private String avatarPath;
 
     /**
      * 旧密码校验失败提示
@@ -251,8 +237,6 @@ public class UserServiceImpl
         userRoleService.deleteByUserIds(ids);
         // 删除历史密码
         userPasswordHistoryService.deleteByUserIds(ids);
-        // 删除用户绑定的第三方账号信息
-        userSocialService.deleteByUserIds(ids);
         // 删除用户
         super.delete(ids);
         // 踢出在线用户
@@ -441,37 +425,6 @@ public class UserServiceImpl
     }
 
     @Override
-    public String updateAvatar(MultipartFile avatarFile, Long id) throws IOException {
-        String avatarImageType = FileNameUtil.extName(avatarFile.getOriginalFilename());
-        CheckUtils.throwIf(!StrUtil.equalsAnyIgnoreCase(avatarImageType, avatarSupportSuffix),
-            "头像仅支持 {} 格式的图片", String
-                .join(StringConstants.COMMA, avatarSupportSuffix));
-        // 上传新头像
-        UserDO user = super.getById(id);
-        FileInfo fileInfo = fileService.upload(avatarFile, avatarPath);
-        // 更新用户头像
-        String newAvatar = fileInfo.getUrl();
-        baseMapper.lambdaUpdate().set(UserDO::getAvatar, newAvatar).eq(UserDO::getId, id).update();
-        // 删除原头像
-        String oldAvatar = user.getAvatar();
-        if (StrUtil.isNotBlank(oldAvatar)) {
-            fileStorageService.delete(oldAvatar);
-        }
-        return newAvatar;
-    }
-
-    @Override
-    @CacheUpdate(key = "#id", value = "#req.nickname", name = CacheConstants.USER_KEY_PREFIX)
-    public void updateBasicInfo(UserBasicInfoUpdateReq req, Long id) {
-        super.getById(id);
-        baseMapper.lambdaUpdate()
-            .set(UserDO::getNickname, req.getNickname())
-            .set(UserDO::getGender, req.getGender())
-            .eq(UserDO::getId, id)
-            .update();
-    }
-
-    @Override
     @Transactional(rollbackFor = Exception.class)
     @AuthPolicyWriteLocked(UserArgumentPolicyLockTargetResolver.class)
     public void updatePassword(String oldPassword, String newPassword, Long id) {
@@ -494,34 +447,6 @@ public class UserServiceImpl
         userPasswordHistoryService.add(id, password, passwordRepetitionTimes);
         // 修改密码后全端登出，同时撤销全部长期 Refresh Session。
         onlineUserService.kickOut(id);
-    }
-
-    @Override
-    public void updatePhone(String newPhone, String oldPassword, Long id) {
-        UserDO user = super.getById(id);
-        if (StrUtil.isNotBlank(user.getPassword())) {
-            CheckUtils
-                .throwIf(StrUtil.isBlank(oldPassword) || !passwordEncoder.matches(oldPassword, user
-                    .getPassword()), OLD_CREDENTIAL_MISMATCH_MSG);
-        }
-        this.checkPhoneRepeat(newPhone, id, "手机号已绑定其他账号，请更换其他手机号");
-        CheckUtils.throwIfEqual(newPhone, user.getPhone(), "新手机号不能与当前手机号相同");
-        // 更新手机号
-        baseMapper.lambdaUpdate().set(UserDO::getPhone, newPhone).eq(UserDO::getId, id).update();
-    }
-
-    @Override
-    public void updateEmail(String newEmail, String oldPassword, Long id) {
-        UserDO user = super.getById(id);
-        if (StrUtil.isNotBlank(user.getPassword())) {
-            CheckUtils
-                .throwIf(StrUtil.isBlank(oldPassword) || !passwordEncoder.matches(oldPassword, user
-                    .getPassword()), OLD_CREDENTIAL_MISMATCH_MSG);
-        }
-        this.checkEmailRepeat(newEmail, id, "邮箱已绑定其他账号，请更换其他邮箱");
-        CheckUtils.throwIfEqual(newEmail, user.getEmail(), "新邮箱不能与当前邮箱相同");
-        // 更新邮箱
-        baseMapper.lambdaUpdate().set(UserDO::getEmail, newEmail).eq(UserDO::getId, id).update();
     }
 
     @Override

@@ -114,21 +114,6 @@ CREATE TABLE IF NOT EXISTS `sys_user_password_history` (
     INDEX `idx_user_id`(`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户历史密码表';
 
-CREATE TABLE IF NOT EXISTS `sys_user_social` (
-    `id`              bigint       AUTO_INCREMENT     COMMENT 'ID',
-    `source`          varchar(255) NOT NULL           COMMENT '来源',
-    `open_id`         varchar(255) NOT NULL           COMMENT '开放ID',
-    `user_id`         bigint       NOT NULL           COMMENT '用户ID',
-    `meta_json`       text         DEFAULT NULL       COMMENT '附加信息',
-    `last_login_time` datetime     DEFAULT NULL       COMMENT '最后登录时间',
-    `create_time`     datetime     NOT NULL           COMMENT '创建时间',
-    `update_time`     datetime     DEFAULT NULL       COMMENT '修改时间',
-    `deleted`         bigint       NOT NULL DEFAULT 0 COMMENT '是否已删除（0：否；id：是）',
-    PRIMARY KEY (`id`),
-    UNIQUE INDEX `uk_source_open_id`(`source`, `open_id`, `deleted`),
-    INDEX `idx_deleted`(`deleted`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户社会化关联表';
-
 CREATE TABLE IF NOT EXISTS `sys_user_role` (
     `id`      bigint AUTO_INCREMENT COMMENT 'ID',
     `user_id` bigint NOT NULL       COMMENT '用户ID',
@@ -229,58 +214,6 @@ CREATE TABLE IF NOT EXISTS `sys_log` (
     INDEX `idx_address`(`address`),
     INDEX `idx_create_time`(`create_time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='系统日志表';
-
-CREATE TABLE IF NOT EXISTS `sys_message` (
-    `id`          bigint       AUTO_INCREMENT              COMMENT 'ID',
-    `title`       varchar(50)  NOT NULL                    COMMENT '标题',
-    `content`     text         DEFAULT NULL                COMMENT '内容',
-    `type`        tinyint      UNSIGNED NOT NULL DEFAULT 1 COMMENT '类型（1：系统消息；2：安全消息）',
-    `path`        varchar(255) DEFAULT NULL                COMMENT '跳转路径',
-    `scope`       tinyint      UNSIGNED NOT NULL DEFAULT 1 COMMENT '通知范围（1：所有人；2：指定用户）',
-    `users`       json         DEFAULT NULL                COMMENT '通知用户',
-    `create_time` datetime     NOT NULL                    COMMENT '创建时间',
-    `update_time` datetime     DEFAULT NULL                COMMENT '修改时间',
-    `deleted`     bigint       NOT NULL DEFAULT 0          COMMENT '是否已删除（0：否；id：是）',
-    PRIMARY KEY (`id`),
-    INDEX `idx_deleted`(`deleted`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='消息表';
-
-CREATE TABLE IF NOT EXISTS `sys_message_log` (
-    `message_id` bigint   NOT NULL     COMMENT '消息ID',
-    `user_id`    bigint   NOT NULL     COMMENT '用户ID',
-    `read_time`  datetime DEFAULT NULL COMMENT '读取时间',
-    PRIMARY KEY (`message_id`, `user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='消息日志表';
-
-CREATE TABLE IF NOT EXISTS `sys_notice` (
-    `id`             bigint       AUTO_INCREMENT              COMMENT 'ID',
-    `title`          varchar(150) NOT NULL                    COMMENT '标题',
-    `content`        mediumtext   NOT NULL                    COMMENT '内容',
-    `type`           varchar(30)  NOT NULL                    COMMENT '分类',
-    `notice_scope`   tinyint      UNSIGNED NOT NULL DEFAULT 1 COMMENT '通知范围（1：所有人；2：指定用户）',
-    `notice_users`   json         DEFAULT NULL                COMMENT '通知用户',
-    `notice_methods` json         DEFAULT NULL                COMMENT '通知方式（1：系统消息；2：登录弹窗）',
-    `is_timing`      bit(1)       NOT NULL DEFAULT b'0'       COMMENT '是否定时',
-    `publish_time`   datetime     DEFAULT NULL                COMMENT '发布时间',
-    `is_top`         bit(1)       NOT NULL DEFAULT b'0'       COMMENT '是否置顶',
-    `status`         tinyint      UNSIGNED NOT NULL DEFAULT 1 COMMENT '状态（1：草稿；2：待发布；3：已发布）',
-    `create_user`    bigint       NOT NULL                    COMMENT '创建人',
-    `create_time`    datetime     NOT NULL                    COMMENT '创建时间',
-    `update_user`    bigint       DEFAULT NULL                COMMENT '修改人',
-    `update_time`    datetime     DEFAULT NULL                COMMENT '修改时间',
-    `deleted`        bigint       NOT NULL DEFAULT 0          COMMENT '是否已删除（0：否；id：是）',
-    PRIMARY KEY (`id`),
-    INDEX `idx_create_user`(`create_user`),
-    INDEX `idx_update_user`(`update_user`),
-    INDEX `idx_deleted`(`deleted`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='公告表';
-
-CREATE TABLE IF NOT EXISTS `sys_notice_log` (
-    `notice_id` bigint NOT NULL COMMENT '公告ID',
-    `user_id`   bigint NOT NULL COMMENT '用户ID',
-    `read_time` datetime   DEFAULT NULL COMMENT '读取时间',
-    PRIMARY KEY (`notice_id`, `user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='公告日志表';
 
 CREATE TABLE IF NOT EXISTS `sys_storage` (
     `id`                         bigint       AUTO_INCREMENT              COMMENT 'ID',

@@ -32,9 +32,7 @@ import org.springframework.scheduling.annotation.Async;
 import top.continew.admin.auth.constant.AuthConstants;
 import top.continew.admin.auth.enums.AuthTypeEnum;
 import top.continew.admin.auth.model.req.AccountLoginReq;
-import top.continew.admin.auth.model.req.EmailLoginReq;
 import top.continew.admin.auth.model.req.LoginReq;
-import top.continew.admin.auth.model.req.PhoneLoginReq;
 import top.continew.admin.common.constant.GlobalConstants;
 import top.continew.admin.system.enums.LogStatusEnum;
 import top.continew.admin.system.mapper.LogMapper;
@@ -196,16 +194,6 @@ public class DatabaseLogDao implements LogDao {
                 logDO.setCreateUser(
                     ExceptionUtils.exToNull(() -> userService.getByUsername(authReq.getUsername())
                         .getId()));
-                return;
-            } else if (AuthTypeEnum.EMAIL.equals(authType)) {
-                EmailLoginReq authReq = JSONUtil.toBean(requestBody, EmailLoginReq.class);
-                logDO.setCreateUser(ExceptionUtils
-                    .exToNull(() -> userService.getByEmail(authReq.getEmail()).getId()));
-                return;
-            } else if (AuthTypeEnum.PHONE.equals(authType)) {
-                PhoneLoginReq authReq = JSONUtil.toBean(requestBody, PhoneLoginReq.class);
-                logDO.setCreateUser(ExceptionUtils
-                    .exToNull(() -> userService.getByPhone(authReq.getPhone()).getId()));
                 return;
             }
         }

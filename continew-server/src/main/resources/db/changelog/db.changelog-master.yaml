@@ -11,6 +11,6 @@ databaseChangeLog:
   - include:
       file: db/changelog/postgresql/plugin/plugin_schedule.sql
   - include:
-      file: db/changelog/postgresql/plugin/plugin_generator.sql
-  - include:
       file: db/changelog/postgresql/ai_permission.sql
+  - include:
+      file: db/changelog/postgresql/cleanup_removed_modules.sql

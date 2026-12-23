@@ -77,9 +77,4 @@ public class TenantDO extends BaseDO {
      * 管理员用户名
      */
     private String adminUsername;
-
-    /**
-     * 套餐 ID
-     */
-    private Long packageId;
 }

@@ -25,7 +25,6 @@ import top.continew.starter.extension.crud.validation.CrudValidationGroup;
 
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import java.io.Serial;
 import java.io.Serializable;
@@ -80,13 +79,6 @@ public class TenantReq implements Serializable {
      */
     @Schema(description = "状态", example = "1")
     private DisEnableStatusEnum status;
-
-    /**
-     * 套餐 ID
-     */
-    @Schema(description = "套餐 ID", example = "1")
-    @NotNull(message = "套餐不能为空")
-    private Long packageId;
 
     /**
      * 管理员用户名

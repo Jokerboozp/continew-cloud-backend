@@ -1,6 +1,7 @@
 -- liquibase formatted sql
 
 -- changeset charles7c:1
+-- validCheckSum: 9:8fd62ad04d9d9aa18b1a03df15826ffc
 -- comment 初始化表结构
 CREATE TABLE IF NOT EXISTS "sys_menu" (
     "id"          int8         NOT NULL,
@@ -188,30 +189,6 @@ COMMENT ON COLUMN "sys_user_password_history"."password"    IS '密码';
 COMMENT ON COLUMN "sys_user_password_history"."create_time" IS '创建时间';
 COMMENT ON TABLE  "sys_user_password_history"               IS '用户历史密码表';
 
-CREATE TABLE IF NOT EXISTS "sys_user_social" (
-    "id"              int8         NOT NULL,
-    "source"          varchar(255) NOT NULL,
-    "open_id"         varchar(255) NOT NULL,
-    "user_id"         int8         NOT NULL,
-    "meta_json"       text         DEFAULT NULL,
-    "last_login_time" timestamp    DEFAULT NULL,
-    "create_time"     timestamp    NOT NULL,
-    "update_time"     timestamp    DEFAULT NULL,
-    "deleted"         int8         NOT NULL DEFAULT 0,
-    PRIMARY KEY ("id")
-);
-CREATE UNIQUE INDEX "uk_user_source_open_id" ON "sys_user_social" ("source", "open_id", "deleted");
-COMMENT ON COLUMN "sys_user_social"."id"              IS 'ID';
-COMMENT ON COLUMN "sys_user_social"."source"          IS '来源';
-COMMENT ON COLUMN "sys_user_social"."open_id"         IS '开放ID';
-COMMENT ON COLUMN "sys_user_social"."user_id"         IS '用户ID';
-COMMENT ON COLUMN "sys_user_social"."meta_json"       IS '附加信息';
-COMMENT ON COLUMN "sys_user_social"."last_login_time" IS '最后登录时间';
-COMMENT ON COLUMN "sys_user_social"."create_time"     IS '创建时间';
-COMMENT ON COLUMN "sys_user_social"."update_time"     IS '修改时间';
-COMMENT ON COLUMN "sys_user_social"."deleted"         IS '是否已删除（0：否；id：是）';
-COMMENT ON TABLE  "sys_user_social"                   IS '用户社会化关联表';
-
 CREATE TABLE IF NOT EXISTS "sys_user_role" (
     "id"      int8 NOT NULL,
     "user_id" int8 NOT NULL,
@@ -376,94 +353,6 @@ COMMENT ON COLUMN "sys_log"."error_msg"        IS '错误信息';
 COMMENT ON COLUMN "sys_log"."create_user"      IS '创建人';
 COMMENT ON COLUMN "sys_log"."create_time"      IS '创建时间';
 COMMENT ON TABLE  "sys_log"                    IS '系统日志表';
-
-CREATE TABLE IF NOT EXISTS "sys_message" (
-    "id"          int8         NOT NULL,
-    "title"       varchar(50)  NOT NULL,
-    "content"     text         DEFAULT NULL,
-    "type"        int2         NOT NULL DEFAULT 1,
-    "path"        varchar(255) DEFAULT NULL,
-    "scope"       int2         NOT NULL DEFAULT 1,
-    "users"       json         DEFAULT NULL,
-    "create_time" timestamp    NOT NULL,
-    "update_time" timestamp    DEFAULT NULL,
-    "deleted"     int8         NOT NULL DEFAULT 0,
-    PRIMARY KEY ("id")
-);
-CREATE INDEX "idx_message_deleted" ON "sys_message" ("deleted");
-COMMENT ON COLUMN "sys_message"."id"          IS 'ID';
-COMMENT ON COLUMN "sys_message"."title"       IS '标题';
-COMMENT ON COLUMN "sys_message"."content"     IS '内容';
-COMMENT ON COLUMN "sys_message"."type"        IS '类型（1：系统消息；2：安全消息）';
-COMMENT ON COLUMN "sys_message"."path"        IS '跳转路径';
-COMMENT ON COLUMN "sys_message"."scope"       IS '通知范围（1：所有人；2：指定用户）';
-COMMENT ON COLUMN "sys_message"."users"       IS '通知用户';
-COMMENT ON COLUMN "sys_message"."create_time" IS '创建时间';
-COMMENT ON COLUMN "sys_message"."update_time" IS '修改时间';
-COMMENT ON COLUMN "sys_message"."deleted"     IS '是否已删除（0：否；id：是）';
-COMMENT ON TABLE  "sys_message"               IS '消息表';
-
-CREATE TABLE IF NOT EXISTS "sys_message_log" (
-    "message_id" int8      NOT NULL,
-    "user_id"    int8      NOT NULL,
-    "read_time"  timestamp DEFAULT NULL,
-    PRIMARY KEY ("message_id", "user_id")
-);
-COMMENT ON COLUMN "sys_message_log"."message_id" IS '消息ID';
-COMMENT ON COLUMN "sys_message_log"."user_id"    IS '用户ID';
-COMMENT ON COLUMN "sys_message_log"."read_time"  IS '读取时间';
-COMMENT ON TABLE  "sys_message_log"              IS '消息日志表';
-
-CREATE TABLE IF NOT EXISTS "sys_notice" (
-    "id"             int8         NOT NULL,
-    "title"          varchar(150) NOT NULL,
-    "content"        text         NOT NULL,
-    "type"           varchar(30)  NOT NULL,
-    "notice_scope"   int2         NOT NULL DEFAULT 1,
-    "notice_users"   json         DEFAULT NULL,
-    "notice_methods" json         DEFAULT NULL,
-    "is_timing"      bool         NOT NULL DEFAULT false,
-    "publish_time"   timestamp    DEFAULT NULL,
-    "is_top"         bool         NOT NULL DEFAULT false,
-    "status"         int2         NOT NULL DEFAULT 1,
-    "create_user"    int8         NOT NULL,
-    "create_time"    timestamp    NOT NULL,
-    "update_user"    int8         DEFAULT NULL,
-    "update_time"    timestamp    DEFAULT NULL,
-    "deleted"        int8         NOT NULL DEFAULT 0,
-    PRIMARY KEY ("id")
-);
-CREATE INDEX "idx_notice_create_user" ON "sys_notice" ("create_user");
-CREATE INDEX "idx_notice_update_user" ON "sys_notice" ("update_user");
-CREATE INDEX "idx_notice_deleted"     ON "sys_notice" ("deleted");
-COMMENT ON COLUMN "sys_notice"."id"             IS 'ID';
-COMMENT ON COLUMN "sys_notice"."title"          IS '标题';
-COMMENT ON COLUMN "sys_notice"."content"        IS '内容';
-COMMENT ON COLUMN "sys_notice"."type"           IS '分类';
-COMMENT ON COLUMN "sys_notice"."notice_scope"   IS '通知范围（1：所有人；2：指定用户）';
-COMMENT ON COLUMN "sys_notice"."notice_users"   IS '通知用户';
-COMMENT ON COLUMN "sys_notice"."notice_methods" IS '通知方式（1：系统消息；2：登录弹窗）';
-COMMENT ON COLUMN "sys_notice"."is_timing"      IS '是否定时';
-COMMENT ON COLUMN "sys_notice"."publish_time"   IS '发布时间';
-COMMENT ON COLUMN "sys_notice"."is_top"         IS '是否置顶';
-COMMENT ON COLUMN "sys_notice"."status"         IS '状态（1：草稿；2：待发布；3：已发布）';
-COMMENT ON COLUMN "sys_notice"."create_user"    IS '创建人';
-COMMENT ON COLUMN "sys_notice"."create_time"    IS '创建时间';
-COMMENT ON COLUMN "sys_notice"."update_user"    IS '修改人';
-COMMENT ON COLUMN "sys_notice"."update_time"    IS '修改时间';
-COMMENT ON COLUMN "sys_notice"."deleted"        IS '是否已删除（0：否；id：是）';
-COMMENT ON TABLE  "sys_notice"                  IS '公告表';
-
-CREATE TABLE IF NOT EXISTS "sys_notice_log" (
-    "notice_id" int8      NOT NULL,
-    "user_id"   int8      NOT NULL,
-    "read_time" timestamp DEFAULT NULL,
-    PRIMARY KEY ("notice_id", "user_id")
-);
-COMMENT ON COLUMN "sys_notice_log"."notice_id" IS '消息ID';
-COMMENT ON COLUMN "sys_notice_log"."user_id"   IS '用户ID';
-COMMENT ON COLUMN "sys_notice_log"."read_time" IS '读取时间';
-COMMENT ON TABLE  "sys_notice_log"             IS '公告日志表';
 
 CREATE TABLE IF NOT EXISTS "sys_storage" (
     "id"                         int8         NOT NULL,

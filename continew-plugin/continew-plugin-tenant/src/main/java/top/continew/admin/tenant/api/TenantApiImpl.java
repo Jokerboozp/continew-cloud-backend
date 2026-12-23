@@ -23,9 +23,7 @@ import top.continew.admin.common.config.TenantExtensionProperties;
 import top.continew.admin.common.constant.GlobalConstants;
 import top.continew.admin.common.enums.DisEnableStatusEnum;
 import top.continew.admin.tenant.constant.TenantCacheConstants;
-import top.continew.admin.tenant.mapper.PackageMapper;
 import top.continew.admin.tenant.mapper.TenantMapper;
-import top.continew.admin.tenant.model.entity.PackageDO;
 import top.continew.admin.tenant.model.entity.TenantDO;
 import top.continew.starter.cache.redisson.util.RedisUtils;
 import top.continew.starter.core.util.validation.CheckUtils;
@@ -33,7 +31,6 @@ import top.continew.starter.extension.crud.model.entity.BaseIdDO;
 import top.continew.starter.extension.tenant.context.TenantContextHolder;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 /**
  * 租户业务 API 实现
@@ -46,7 +43,6 @@ import java.util.List;
 public class TenantApiImpl implements TenantApi {
 
     private final TenantMapper baseMapper;
-    private final PackageMapper packageMapper;
     private final TenantExtensionProperties tenantExtensionProperties;
 
     @Override
@@ -70,11 +66,6 @@ public class TenantApiImpl implements TenantApi {
             || DisEnableStatusEnum.DISABLE.equals(tenant.getStatus()), "租户已被禁用");
         CheckUtils.throwIf(tenant.getExpireTime() != null && tenant.getExpireTime()
             .isBefore(LocalDateTime.now(GlobalConstants.DEFAULT_ZONE_ID)), "租户已过期");
-
-        PackageDO tenantPackage = packageMapper.selectById(tenant.getPackageId());
-        CheckUtils.throwIfNull(tenantPackage, "租户套餐不存在");
-        CheckUtils.throwIfEqual(DisEnableStatusEnum.DISABLE, tenantPackage.getStatus(),
-            "租户套餐已被禁用");
     }
 
     @Override
@@ -84,16 +75,5 @@ public class TenantApiImpl implements TenantApi {
         // 更新租户缓存
         TenantDO entity = baseMapper.selectById(tenantId);
         RedisUtils.set(TenantCacheConstants.TENANT_KEY_PREFIX + tenantId, entity);
-    }
-
-    @Override
-    public List<Long> listIdByPackageId(Long packageId) {
-        return baseMapper.lambdaQuery()
-            .select(TenantDO::getId)
-            .eq(TenantDO::getPackageId, packageId)
-            .list()
-            .stream()
-            .map(TenantDO::getId)
-            .toList();
     }
 }

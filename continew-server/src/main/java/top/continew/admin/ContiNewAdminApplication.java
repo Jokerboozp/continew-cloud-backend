@@ -17,7 +17,6 @@
 package top.continew.admin;
 
 import cn.dev33.satoken.annotation.SaIgnore;
-import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.net.NetUtil;
 import cn.hutool.core.util.URLUtil;
 import cn.hutool.extra.spring.SpringUtil;
@@ -37,7 +36,6 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import top.continew.starter.core.ContiNewStarterVersion;
 import top.continew.starter.core.autoconfigure.application.ApplicationProperties;
 import top.continew.starter.extension.crud.annotation.EnableCrudApi;
 import top.continew.starter.web.annotation.EnableGlobalResponse;
@@ -71,10 +69,7 @@ public class ContiNewAdminApplication implements ApplicationRunner {
     private ServerProperties serverProperties;
 
     public static void main(String[] args) {
-        SpringApplication application = new SpringApplication(ContiNewAdminApplication.class);
-        application.setDefaultProperties(
-            MapUtil.of("continew-starter.version", ContiNewStarterVersion.VERSION));
-        application.run(args);
+        SpringApplication.run(ContiNewAdminApplication.class, args);
     }
 
     @Hidden
@@ -92,9 +87,7 @@ public class ContiNewAdminApplication implements ApplicationRunner {
         String baseUrl = URLUtil.normalize("%s:%s%s".formatted(hostAddress, port, contextPath));
         log.info("--------------------------------------------------------");
         log.info("{} server started successfully.", applicationProperties.getName());
-        log.info("ContiNew Starter: v{} (Spring Boot: v{})", ContiNewStarterVersion.VERSION,
-            SpringBootVersion
-                .getVersion());
+        log.info("Spring Boot: v{}", SpringBootVersion.getVersion());
         log.info("当前版本: v{} (Profile: {})", applicationProperties.getVersion(), SpringUtil
             .getProperty("spring.profiles.active"));
         log.info("服务地址: {}", baseUrl);
@@ -102,10 +95,6 @@ public class ContiNewAdminApplication implements ApplicationRunner {
         if (!docProperties.isProduction()) {
             log.info("接口文档: {}/doc.html", baseUrl);
         }
-        log.info("问题反馈: https://github.com/continew-org/continew-admin/issues");
-        log.info("常见问题: https://continew.top/docs/admin/reference/faq");
-        log.info("更新日志: https://continew.top/docs/admin/reference/changelog");
-        log.info("ContiNew Admin: 持续迭代优化的，高质量多租户中后台管理系统框架");
         log.info("--------------------------------------------------------");
     }
 }

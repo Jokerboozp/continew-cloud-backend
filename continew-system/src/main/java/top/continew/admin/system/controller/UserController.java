@@ -17,6 +17,7 @@
 package top.continew.admin.system.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.hutool.core.util.StrUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
@@ -33,10 +34,12 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import top.continew.admin.common.base.controller.BaseController;
+import top.continew.admin.common.context.UserContextHolder;
 import top.continew.admin.common.util.SecureUtils;
 import top.continew.admin.system.model.query.UserQuery;
 import top.continew.admin.system.model.req.user.UserImportReq;
 import top.continew.admin.system.model.req.user.UserPasswordResetReq;
+import top.continew.admin.system.model.req.user.UserPasswordUpdateReq;
 import top.continew.admin.system.model.req.user.UserReq;
 import top.continew.admin.system.model.req.user.UserRoleUpdateReq;
 import top.continew.admin.system.model.resp.user.UserDetailResp;
@@ -113,6 +116,22 @@ public class UserController
             SecureUtils.decryptPasswordByRsaPrivateKey(req.getNewPassword(), "新密码解密失败", true);
         req.setNewPassword(newPassword);
         baseService.resetPassword(req, id);
+    }
+
+    /**
+     * 修改当前用户密码
+     *
+     * @param updateReq 当前密码和新密码
+     */
+    @Operation(summary = "修改密码", description = "修改当前用户登录密码")
+    @PatchMapping("/password")
+    public void updatePassword(@RequestBody @Valid UserPasswordUpdateReq updateReq) {
+        String oldPassword = StrUtil.isNotBlank(updateReq.getOldPassword())
+            ? SecureUtils.decryptPasswordByRsaPrivateKey(updateReq.getOldPassword(), "当前密码解密失败")
+            : null;
+        String newPassword =
+            SecureUtils.decryptPasswordByRsaPrivateKey(updateReq.getNewPassword(), "新密码解密失败");
+        baseService.updatePassword(oldPassword, newPassword, UserContextHolder.getUserId());
     }
 
     @Operation(summary = "分配角色", description = "为用户新增或移除角色")

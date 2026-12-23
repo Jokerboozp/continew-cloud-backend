@@ -58,11 +58,4 @@ public class TenantQuery implements Serializable {
     @Schema(description = "域名", example = "admin.continew.top")
     @Query(type = QueryType.LIKE)
     private String domain;
-
-    /**
-     * 套餐 ID
-     */
-    @Schema(description = "套餐 ID", example = "1")
-    @Query(type = QueryType.EQ)
-    private Long packageId;
 }

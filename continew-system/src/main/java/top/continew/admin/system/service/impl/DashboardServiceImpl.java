@@ -29,10 +29,8 @@ import top.continew.admin.common.constant.GlobalConstants;
 import top.continew.admin.system.mapper.LogMapper;
 import top.continew.admin.system.model.resp.dashboard.DashboardAccessTrendResp;
 import top.continew.admin.system.model.resp.dashboard.DashboardChartCommonResp;
-import top.continew.admin.system.model.resp.dashboard.DashboardNoticeResp;
 import top.continew.admin.system.model.resp.dashboard.DashboardOverviewCommonResp;
 import top.continew.admin.system.service.DashboardService;
-import top.continew.admin.system.service.NoticeService;
 import top.continew.starter.core.constant.StringConstants;
 import top.continew.starter.core.util.CollUtils;
 
@@ -66,12 +64,6 @@ public class DashboardServiceImpl implements DashboardService {
         DateTimeFormatter.ofPattern("yyyy-MM");
 
     private final LogMapper logMapper;
-    private final NoticeService noticeService;
-
-    @Override
-    public List<DashboardNoticeResp> listNotice() {
-        return noticeService.listDashboard();
-    }
 
     @Override
     public DashboardOverviewCommonResp getOverviewPv() {

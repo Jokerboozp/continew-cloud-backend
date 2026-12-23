@@ -17,22 +17,17 @@
 package top.continew.admin.tenant.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import com.alicp.jetcache.anno.Cached;
 import lombok.RequiredArgsConstructor;
 import me.ahoo.cosid.provider.IdGeneratorProvider;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import top.continew.admin.common.api.system.RoleApi;
-import top.continew.admin.common.api.system.RoleMenuApi;
 import top.continew.admin.common.api.tenant.TenantDataApi;
 import top.continew.admin.common.base.service.BaseServiceImpl;
 import top.continew.admin.common.config.TenantExtensionProperties;
-import top.continew.admin.common.constant.CacheConstants;
 import top.continew.admin.common.constant.GlobalConstants;
 import top.continew.admin.common.enums.DisEnableStatusEnum;
-import top.continew.admin.common.enums.RoleCodeEnum;
 import top.continew.admin.common.model.dto.TenantDTO;
 import top.continew.admin.tenant.constant.TenantCacheConstants;
 import top.continew.admin.tenant.constant.TenantConstants;
@@ -42,7 +37,6 @@ import top.continew.admin.tenant.model.query.TenantQuery;
 import top.continew.admin.tenant.model.req.TenantReq;
 import top.continew.admin.tenant.model.resp.TenantDetailResp;
 import top.continew.admin.tenant.model.resp.TenantResp;
-import top.continew.admin.tenant.service.PackageService;
 import top.continew.admin.tenant.service.TenantService;
 import top.continew.starter.auth.refresh.token.api.AuthPolicyWriteLocked;
 import top.continew.starter.auth.refresh.token.support.TenantArgumentPolicyLockTargetResolver;
@@ -54,7 +48,6 @@ import top.continew.starter.extension.tenant.util.TenantUtils;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * 租户业务实现
@@ -72,18 +65,13 @@ public class TenantServiceImpl extends
     private final Map<String, TenantDataApi> tenantDataApiMap =
         SpringUtil.getBeansOfType(TenantDataApi.class);
     private final TenantExtensionProperties tenantExtensionProperties;
-    private final PackageService packageService;
     private final IdGeneratorProvider idGeneratorProvider;
-    private final RoleMenuApi roleMenuApi;
-    private final RoleApi roleApi;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long create(TenantReq req) {
         this.checkNameRepeat(req.getName(), null);
         this.checkDomainRepeat(req.getDomain(), null);
-        // 检查套餐
-        packageService.checkStatus(req.getPackageId());
         // 生成租户编码
         req.setCode(this.generateCode());
         // 新增信息
@@ -113,11 +101,6 @@ public class TenantServiceImpl extends
     public void beforeUpdate(TenantReq req, Long id) {
         this.checkNameRepeat(req.getName(), id);
         this.checkDomainRepeat(req.getDomain(), id);
-        TenantDO tenant = super.getById(id);
-        // 变更套餐
-        if (!tenant.getPackageId().equals(req.getPackageId())) {
-            packageService.checkStatus(req.getPackageId());
-        }
     }
 
     @Override
@@ -175,44 +158,6 @@ public class TenantServiceImpl extends
         CheckUtils.throwIfEqual(DisEnableStatusEnum.DISABLE, tenant.getStatus(), "租户已被禁用");
         CheckUtils.throwIf(tenant.getExpireTime() != null && tenant.getExpireTime()
             .isBefore(LocalDateTime.now(GlobalConstants.DEFAULT_ZONE_ID)), "租户已过期");
-        // 检查套餐
-        packageService.checkStatus(tenant.getPackageId());
-    }
-
-    @Override
-    @Transactional(rollbackFor = Exception.class)
-    public void updateTenantMenu(List<Long> newMenuIds, Long packageId) {
-        List<Long> tenantIdList = this.listIdByPackageId(packageId);
-        if (CollUtil.isEmpty(tenantIdList)) {
-            return;
-        }
-        // 所有租户角色：删除旧菜单
-        tenantIdList.forEach(tenantId -> TenantUtils.execute(tenantId, () -> {
-            // 删除旧菜单
-            roleMenuApi.deleteByNotInMenuIds(newMenuIds);
-            // 更新在线用户上下文
-            Set<Long> roleIdSet = roleMenuApi.listRoleIdByNotInMenuIds(newMenuIds);
-            roleIdSet.forEach(roleApi::updateUserContext);
-        }));
-        // 租户管理员：新增菜单
-        tenantIdList.forEach(tenantId -> TenantUtils.execute(tenantId, () -> {
-            Long roleId = roleApi.getIdByCode(RoleCodeEnum.TENANT_ADMIN.getCode());
-            roleMenuApi.add(newMenuIds, roleId);
-            // 更新在线用户上下文
-            roleApi.updateUserContext(roleId);
-        }));
-        // 删除缓存
-        RedisUtils.deleteByPattern(CacheConstants.ROLE_MENU_KEY_PREFIX + StringConstants.ASTERISK);
-    }
-
-    @Override
-    public void invalidateSessionsByPackageId(Long packageId) {
-        this.listIdByPackageId(packageId).forEach(this::invalidateSessions);
-    }
-
-    @Override
-    public Long countByPackageIds(List<Long> packageIds) {
-        return baseMapper.lambdaQuery().in(TenantDO::getPackageId, packageIds).count();
     }
 
     /**
@@ -253,22 +198,6 @@ public class TenantServiceImpl extends
                 .generateAsString();
         } while (baseMapper.lambdaQuery().eq(TenantDO::getCode, code).exists());
         return code;
-    }
-
-    /**
-     * 根据套餐 ID 查询租户 ID 列表
-     *
-     * @param id 套餐 ID
-     * @return 租户 ID 列表
-     */
-    private List<Long> listIdByPackageId(Long id) {
-        return baseMapper.lambdaQuery()
-            .select(TenantDO::getId)
-            .eq(TenantDO::getPackageId, id)
-            .list()
-            .stream()
-            .map(TenantDO::getId)
-            .toList();
     }
 
     private void invalidateSessions(Long tenantId) {
